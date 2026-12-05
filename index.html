@@ -3484,5 +3484,42 @@ window.addEventListener('DOMContentLoaded', () => app.init());
   const app = initializeApp(firebaseConfig);
   const analytics = getAnalytics(app);
 </script>
+  <script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://gstatic.com";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCUiLuLOdQA2D8YkITi4wMAL5cGITCwTrs",
+    authDomain: "https://firebaseapp.com",
+    projectId: "mentally-rpg",
+    storageBucket: "mentally-rpg.firebasestorage.app",
+    messagingSenderId: "29752356437",
+    appId: "1:29752356437:web:78642ffd134842fce1eedc",
+    measurementId: "G-DL3CPTZR16"
+  };
+
+  const firebaseApp = initializeApp(firebaseConfig);
+  const auth = getAuth(firebaseApp);
+  const provider = new GoogleAuthProvider();
+
+  function entrarNaMesa(user) {
+    document.getElementById("screen-login").classList.add("hidden");
+    document.getElementById("screen-role").classList.remove("hidden");
+    document.getElementById("top-bar").classList.remove("hidden");
+    document.getElementById("user-display-name").textContent = user.displayName || "Viajante";
+    document.getElementById("user-display-email").textContent = user.email;
+    document.getElementById("user-avatar").textContent = (user.displayName || user.email)[0].toUpperCase();
+  }
+
+  document.getElementById("btn-google-login").addEventListener("click", () => {
+    signInWithPopup(auth, provider)
+      .then((result) => entrarNaMesa(result.user))
+      .catch((error) => alert("Erro ao conectar com Google: " + error.message));
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) entrarNaMesa(user);
+  });
+  </script>
 </body>
 </html>

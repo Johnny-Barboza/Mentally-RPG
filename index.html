@@ -1,0 +1,3494 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Mentally. — Organização de Mundos de RPG</title>
+<style>
+  :root {
+    --bg-obsidian: #0c0a08;
+    --bg-panel: #14110d;
+    --bg-card: #191510;
+    --bg-input: #0f0c09;
+    --gold-primary: #d8c7a3;
+    --gold-bright: #ecdcb9;
+    --gold-muted: #9c8a66;
+    --gold-dim: #62543b;
+    --border-ornate: #4a3f2c;
+    --border-bright: #8d7853;
+    --crimson: #8e2e2e;
+    --crimson-bright: #c44545;
+    --azure: #2f5b78;
+    --azure-bright: #4e8ab0;
+    --amber: #9e6b24;
+    --amber-bright: #d4963b;
+    --emerald: #2e6b46;
+    --emerald-bright: #489c68;
+    --font-serif: "Cinzel", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background-color: var(--bg-obsidian);
+    color: var(--gold-primary);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Ambient Medieval Golden Embers Canvas */
+  #ember-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.65;
+  }
+
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  <div id="painel-conta" style="position: fixed; top: 10px; right: 10px; z-index: 9999;">
+    <button id="btn-login" style="padding: 10px; cursor: pointer;">Entrar com Google</button>
+    <span id="info-usuario" style="display: none; background: #222; color: #fff; padding: 8px; border-radius: 5px;"></span>
+  </div>
+  
+  /* Medieval Serif Typography & Ornate Dividers */
+  .medieval-title {
+    font-family: var(--font-serif);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gold-primary);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  }
+
+  .medieval-subtitle {
+    font-family: var(--font-serif);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--gold-muted);
+    font-size: 0.78rem;
+  }
+
+  .ornate-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 420px;
+    margin: 14px auto;
+  }
+  .ornate-divider .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-muted), transparent);
+  }
+  .ornate-divider .crest {
+    width: 24px;
+    height: 14px;
+    border: 1px solid var(--gold-muted);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ornate-divider .crest::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--gold-primary);
+    transform: rotate(45deg);
+  }
+
+  /* Ornate Scrolled Corner-Bracket Frame Buttons */
+  .btn-ornate {
+    position: relative;
+    background: rgba(20, 17, 13, 0.94);
+    color: var(--gold-primary);
+    border: 1px solid var(--gold-muted);
+    padding: 15px 28px;
+    font-family: var(--font-serif);
+    font-size: 0.92rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    box-shadow: inset 0 0 0 3px var(--bg-obsidian), inset 0 0 0 4px var(--border-ornate), 0 6px 20px rgba(0,0,0,0.75);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn-ornate::before, .btn-ornate::after {
+    content: "❖";
+    font-size: 0.72rem;
+    color: var(--gold-muted);
+  }
+  .btn-ornate:hover, .btn-ornate:active {
+    border-color: var(--gold-bright);
+    color: var(--gold-bright);
+    background: rgba(34, 28, 20, 0.98);
+    box-shadow: inset 0 0 0 3px var(--bg-obsidian), inset 0 0 0 4px var(--gold-muted), 0 0 18px rgba(216, 199, 163, 0.22);
+    transform: translateY(-1px);
+  }
+
+  .btn {
+    background: var(--bg-card);
+    color: var(--gold-primary);
+    border: 1px solid var(--border-ornate);
+    padding: 9px 15px;
+    border-radius: 4px;
+    font-family: var(--font-serif);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:hover {
+    border-color: var(--gold-primary);
+    background: #231d15;
+    color: var(--gold-bright);
+  }
+  .btn-primary {
+    background: linear-gradient(180deg, #2e2519 0%, #1d170f 100%);
+    border-color: var(--gold-muted);
+    color: var(--gold-bright);
+  }
+  .btn-primary:hover {
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 12px rgba(216, 199, 163, 0.18);
+  }
+  .btn-danger {
+    border-color: #5e2424;
+    color: #e08b8b;
+  }
+  .btn-danger:hover {
+    background: #331414;
+    border-color: var(--crimson-bright);
+  }
+  .btn-sm {
+    padding: 6px 10px;
+    font-size: 0.72rem;
+  }
+
+  input, textarea, select {
+    background: var(--bg-input);
+    color: var(--gold-bright);
+    border: 1px solid var(--border-ornate);
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--gold-primary);
+  }
+
+  .card-medieval {
+    background: linear-gradient(180deg, rgba(25, 21, 16, 0.96) 0%, rgba(16, 13, 10, 0.98) 100%);
+    border: 1px solid var(--border-ornate);
+    box-shadow: inset 0 0 0 1px rgba(216, 199, 163, 0.06), 0 8px 28px rgba(0, 0, 0, 0.7);
+    border-radius: 6px;
+    padding: 18px;
+  }
+
+  .hidden { display: none !important; }
+
+  /* ================= SCREEN 1: GOOGLE ACCOUNT LOGIN ================= */
+  .center-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    text-align: center;
+  }
+
+  .login-box {
+    width: 100%;
+    max-width: 450px;
+    padding: 32px 24px;
+    background: rgba(18, 15, 11, 0.95);
+    border: 1px solid var(--gold-muted);
+    box-shadow: inset 0 0 0 4px var(--bg-obsidian), inset 0 0 0 5px var(--border-ornate), 0 16px 48px rgba(0,0,0,0.85);
+  }
+
+  .recent-account-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-ornate);
+    border-radius: 4px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.2s;
+  }
+  .recent-account-chip:hover {
+    border-color: var(--gold-primary);
+  }
+
+  /* ================= SCREEN 2: ROLE SELECTION ================= */
+  .role-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 28px;
+    width: 100%;
+    max-width: 580px;
+  }
+  .role-grid .btn-ornate {
+    min-width: 220px;
+    padding: 18px 32px;
+    font-size: 1rem;
+  }
+
+  /* ================= TOP ACCOUNT & REALTIME STATUS BAR ================= */
+  .top-user-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    background: rgba(14, 11, 8, 0.96);
+    border-bottom: 1px solid var(--border-ornate);
+  }
+  .user-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .user-avatar-sm {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-muted);
+    background: #241d14;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-serif);
+    font-weight: bold;
+    color: var(--gold-bright);
+    font-size: 0.85rem;
+  }
+  .live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--emerald-bright);
+    box-shadow: 0 0 8px var(--emerald-bright);
+    margin-right: 4px;
+  }
+
+  /* ================= MASTER CAMPAIGN LIST ================= */
+  .container-main {
+    width: 100%;
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+
+  .campaign-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-ornate);
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+
+  .share-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-ornate);
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+  }
+
+  /* ================= MASTER WORKSPACE TOP NAV (7 MODULES) ================= */
+  .master-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 14px;
+    background: #120f0b;
+    border-bottom: 1px solid var(--border-ornate);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .nav-dropdown {
+    position: relative;
+  }
+  .nav-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 195px;
+    background: #17130e;
+    border: 1px solid var(--gold-muted);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.9);
+    border-radius: 4px;
+    z-index: 50;
+    padding: 4px;
+  }
+  .nav-menu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: var(--gold-primary);
+    padding: 9px 12px;
+    font-family: var(--font-serif);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  .nav-menu button:hover {
+    background: #282117;
+    color: var(--gold-bright);
+  }
+
+  /* ================= MASTER WORKSPACE GRID ================= */
+  .workspace-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 18px;
+    padding: 16px;
+    max-width: 1520px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  @media (max-width: 960px) {
+    .workspace-grid { grid-template-columns: 1fr; }
+  }
+
+  .map-frame {
+    position: relative;
+    width: 100%;
+    min-height: 320px;
+    max-height: 520px;
+    background: #0a0806;
+    border: 1px solid var(--border-ornate);
+    border-radius: 6px;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .map-frame img {
+    max-width: 100%;
+    transition: transform 0.2s ease;
+    transform-origin: center center;
+    display: block;
+  }
+
+  .eye-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+    background: rgba(14, 11, 8, 0.9);
+    border: 1px solid var(--gold-muted);
+    color: var(--gold-primary);
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.8);
+  }
+  .eye-btn.active {
+    background: rgba(34, 82, 52, 0.95);
+    border-color: #7ad99d;
+    color: #e4ffed;
+  }
+
+  /* Connected Players & NPCs Grid */
+  .entity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .entity-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-ornate);
+    border-radius: 6px;
+    padding: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .entity-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 6px;
+    border: 1px solid var(--gold-muted);
+    object-fit: cover;
+    background: #0f0c09;
+    flex-shrink: 0;
+  }
+
+  /* Infinite Scrollable Locations List */
+  .locations-scroll {
+    max-height: 760px;
+    overflow-y: auto;
+    padding-right: 4px;
+    margin-top: 12px;
+  }
+  .loc-card {
+    padding: 12px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-ornate);
+    border-radius: 5px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .loc-card:hover {
+    border-color: var(--gold-primary);
+  }
+
+  .photo-thumb-wrap {
+    position: relative;
+    border: 1px solid var(--border-ornate);
+    border-radius: 5px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: #0a0806;
+  }
+  .photo-thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+  }
+
+  /* ================= PLAYER SHEET (PORTRAIT & LANDSCAPE) ================= */
+  .player-shell {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 16px 14px 60px;
+  }
+
+  .player-hero-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    padding: 24px 18px;
+    background: linear-gradient(180deg, rgba(26, 21, 16, 0.97) 0%, rgba(15, 12, 9, 0.99) 100%);
+    border: 1px solid var(--gold-muted);
+    box-shadow: inset 0 0 0 3px var(--bg-obsidian), inset 0 0 0 4px var(--border-ornate), 0 12px 32px rgba(0,0,0,0.8);
+    border-radius: 8px;
+  }
+
+  .player-left-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .player-photo-lg {
+    width: 152px;
+    height: 152px;
+    border-radius: 14px;
+    border: 2px solid var(--gold-muted);
+    box-shadow: 0 0 24px rgba(216, 199, 163, 0.16);
+    object-fit: cover;
+    background: #0d0a08;
+    margin-bottom: 14px;
+  }
+
+  .portrait-vitals-stack {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .vital-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #100d0a;
+    border: 1px solid var(--border-ornate);
+    border-radius: 6px;
+    padding: 9px 12px;
+  }
+  .vital-label {
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .vital-inputs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .vital-inputs input {
+    width: 58px;
+    text-align: center;
+    padding: 6px 4px;
+    font-weight: bold;
+    font-size: 0.95rem;
+  }
+
+  .pe-limit-box {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(158, 107, 36, 0.14);
+    border: 1px solid var(--amber);
+    border-radius: 6px;
+    padding: 9px 14px;
+  }
+  .pe-limit-box input {
+    width: 64px;
+    text-align: center;
+    font-weight: bold;
+    padding: 5px;
+  }
+
+  .player-right-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-bright);
+    background: rgba(24, 19, 14, 0.9);
+    font-family: var(--font-serif);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+  }
+
+  /* Landscape Orientation: Photo on left, all stats & identity beside the photo */
+  @media (orientation: landscape) and (min-width: 600px) {
+    .player-hero-card {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 20px 24px;
+      gap: 24px;
+    }
+    .player-left-col {
+      width: auto;
+      max-width: none;
+      flex-shrink: 0;
+    }
+    .player-photo-lg {
+      width: 176px;
+      height: 176px;
+      margin-bottom: 0;
+    }
+    .player-right-col {
+      flex: 1;
+      align-items: flex-start;
+    }
+    .player-identity-row,
+    .player-badges-row {
+      justify-content: flex-start !important;
+    }
+    .portrait-vitals-stack {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(200px, 1fr));
+      gap: 8px;
+      max-width: 560px;
+    }
+  }
+
+  /* Carousel Navigation Bar with Left & Right Arrows */
+  .carousel-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 18px 0 14px;
+    padding: 10px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-ornate);
+    border-radius: 6px;
+  }
+  .carousel-arrow {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-muted);
+    background: #1a150f;
+    color: var(--gold-bright);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .carousel-arrow:hover {
+    border-color: var(--gold-bright);
+    background: #292117;
+  }
+  .carousel-dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .tab-chip {
+    padding: 7px 14px;
+    border-radius: 4px;
+    border: 1px solid var(--border-ornate);
+    background: transparent;
+    color: var(--gold-muted);
+    font-family: var(--font-serif);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .tab-chip.active {
+    border-color: var(--gold-primary);
+    background: #261f16;
+    color: var(--gold-bright);
+  }
+
+  /* Attributes & Alphabetical Skills */
+  .attr-skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  @media (max-width: 780px) {
+    .attr-skills-grid { grid-template-columns: 1fr; }
+  }
+
+  .attr-card {
+    background: var(--bg-input);
+    border: 1px solid var(--border-ornate);
+    border-radius: 6px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+  .attr-dice-hint {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border-ornate);
+    font-family: var(--font-serif);
+    font-size: 0.84rem;
+    color: var(--amber-bright);
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 5, 4, 0.9);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-panel {
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #15110d;
+    border: 1px solid var(--gold-muted);
+    box-shadow: inset 0 0 0 3px var(--bg-obsidian), inset 0 0 0 4px var(--border-ornate), 0 20px 50px rgba(0,0,0,0.95);
+    border-radius: 6px;
+    padding: 22px;
+  }
+
+  /* Non-Blocking Floating Eye Projection on Player Screen */
+  .floating-projection {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    width: 280px;
+    max-width: calc(100vw - 32px);
+    background: rgba(16, 13, 10, 0.96);
+    border: 1px solid var(--gold-primary);
+    box-shadow: 0 12px 34px rgba(0,0,0,0.9);
+    border-radius: 6px;
+    z-index: 85;
+    overflow: hidden;
+  }
+  .floating-projection.expanded {
+    width: 480px;
+  }
+  .floating-proj-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: #211b13;
+    border-bottom: 1px solid var(--border-ornate);
+    font-family: var(--font-serif);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+  }
+  .floating-proj-body img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    display: block;
+    background: #080705;
+  }
+</style>
+</head>
+<body>
+<canvas id="ember-canvas"></canvas>
+
+<div class="app-shell">
+  <!-- Top Account & Realtime Status Bar -->
+  <header id="top-bar" class="top-user-strip hidden">
+    <div class="user-pill">
+      <div id="user-avatar" class="user-avatar-sm">G</div>
+      <div>
+        <div id="user-display-name" style="font-family: var(--font-serif); font-size: 0.86rem; color: var(--gold-bright);">Viajante</div>
+        <div id="user-display-email" style="font-size: 0.74rem; color: var(--gold-muted);">conta@gmail.com</div>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <span id="realtime-status" style="font-size:0.74rem; color: var(--gold-bright); font-family: var(--font-serif);">
+        <span class="live-dot"></span>Tempo Real Ativo
+      </span>
+      <span id="save-indicator" style="font-size:0.74rem; color: var(--emerald-bright); font-family: var(--font-serif);">✦ Salvo</span>
+      <button id="btn-switch-role" class="btn btn-sm" onclick="app.switchRole()">Trocar Papel</button>
+      <button class="btn btn-sm btn-danger" onclick="app.logout()">Sair</button>
+    </div>
+  </header>
+
+  <!-- SCREEN 1: GOOGLE ACCOUNT LOGIN -->
+  <main id="screen-login" class="center-screen">
+    <div class="login-box">
+      <div class="medieval-subtitle">Crônicas &amp; Cartografia</div>
+      <h1 class="medieval-title" style="font-size: 2rem; margin-top: 6px;">Mentally.</h1>
+      <div class="ornate-divider"><span class="line"></span><span class="crest"></span><span class="line"></span></div>
+      <p id="login-subtitle-text" style="color: var(--gold-muted); font-size: 0.88rem; line-height: 1.5; margin-bottom: 18px;">
+        Entre com sua conta Google para manter seus mundos, mapas, fichas e campanhas salvos permanentemente.
+      </p>
+
+      <div id="invite-alert-banner" class="hidden" style="background:rgba(46,107,70,0.2); border:1px solid var(--emerald-bright); color:#a8ebc0; padding:10px 12px; border-radius:4px; font-size:0.82rem; margin-bottom:14px;">
+        ✦ Convite de mesa detectado! Entre com sua conta abaixo para abrir direto a ficha do Player neste mundo.
+      </div>
+
+      <div id="recent-accounts-box" class="hidden" style="margin-bottom: 16px; text-align: left;">
+        <div class="medieval-subtitle" style="font-size: 0.7rem; margin-bottom: 8px;">Contas Salvas (1 Clique):</div>
+        <div id="recent-accounts-list"></div>
+      </div>
+
+      <form onsubmit="app.handleEmailLogin(event)" style="display:flex; flex-direction:column; gap:10px; text-align:left;">
+        <label style="font-size:0.74rem; font-family:var(--font-serif); color:var(--gold-muted); letter-spacing:0.06em;">E-MAIL DA CONTA GOOGLE</label>
+        <input id="login-email" type="email" required placeholder="seuemail@gmail.com" />
+        <label style="font-size:0.74rem; font-family:var(--font-serif); color:var(--gold-muted); letter-spacing:0.06em;">NOME DE EXIBIÇÃO</label>
+        <input id="login-name" type="text" placeholder="Seu nome na mesa" />
+        <button type="submit" class="btn-ornate" style="width:100%; margin-top:6px;">
+          Entrar com Conta Google
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- SCREEN 2: ROLE SELECTION -->
+  <section id="screen-role" class="center-screen hidden">
+    <h1 class="medieval-title" style="font-size: clamp(1.5rem, 4vw, 2.5rem);">Bem-vindo à Mesa Mentally.</h1>
+    <div class="ornate-divider"><span class="line"></span><span class="crest"></span><span class="line"></span></div>
+    <div class="medieval-subtitle">Por favor, selecione seu papel</div>
+
+    <div class="role-grid">
+      <button class="btn-ornate" onclick="app.selectRole('master')">Mestre</button>
+      <button class="btn-ornate" onclick="app.selectRole('player')">Player</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: MASTER CAMPAIGNS LIST (ONLY MASTER-OWNED WORLDS) -->
+  <section id="screen-master-list" class="container-main hidden">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px;">
+      <div>
+        <h2 class="medieval-title" style="font-size:1.45rem;">Seus Mundos &amp; Campanhas</h2>
+        <div class="medieval-subtitle" style="margin-top:4px;">Mundos salvos na sua conta Google</div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button class="btn btn-sm" onclick="app.exportAccountBackup()">⬇ Exportar Backup</button>
+        <label class="btn btn-sm" style="cursor:pointer;">
+          ⬆ Importar Backup
+          <input type="file" accept=".json" class="hidden" onchange="app.importAccountBackup(event)" />
+        </label>
+      </div>
+    </div>
+
+    <div id="master-campaigns-container"></div>
+
+    <!-- Create New World at the Bottom -->
+    <div class="card-medieval" style="margin-top: 24px;">
+      <h3 class="medieval-title" style="font-size:1.05rem; margin-bottom:10px;">✦ Criar Novo Mundo</h3>
+      <form onsubmit="app.createCampaign(event)" style="display:flex; flex-wrap:wrap; gap:10px;">
+        <input id="new-world-name" type="text" required placeholder="Nome do novo mundo (ex: Terras de Eldoria)" style="flex:1; min-width:220px;" />
+        <input id="new-world-desc" type="text" placeholder="Breve descrição ou sistema (opcional)" style="flex:1; min-width:220px;" />
+        <button type="submit" class="btn btn-primary">+ Criar Mundo</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: MASTER WORKSPACE -->
+  <section id="screen-master-workspace" class="hidden">
+    <!-- Top Bar with the 7 Requested Modules -->
+    <nav class="master-nav" id="master-top-nav">
+      <button class="btn btn-sm" onclick="app.backToMasterList()">← Mundos</button>
+
+      <div class="nav-dropdown">
+        <button class="btn btn-sm btn-primary" onclick="app.toggleNavMenu('menu-personagem', event)">Personagem ▾</button>
+        <div id="menu-personagem" class="nav-menu hidden">
+          <button onclick="app.openCompendium('Raças')">Raças</button>
+          <button onclick="app.openCompendium('Origens')">Origens</button>
+          <button onclick="app.openCompendium('Classes')">Classes</button>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button class="btn btn-sm btn-primary" onclick="app.toggleNavMenu('menu-equipamentos', event)">Equipamentos ▾</button>
+        <div id="menu-equipamentos" class="nav-menu hidden">
+          <button onclick="app.openCompendium('Armas')">Armas</button>
+          <button onclick="app.openCompendium('Proteções')">Proteções</button>
+          <button onclick="app.openCompendium('Equipamentos')">Equipamentos</button>
+          <button onclick="app.openCompendium('Capacidade de carga')">Capacidade de carga</button>
+          <button onclick="app.openCompendium('Peso')">Peso</button>
+          <button onclick="app.openCompendium('Outros')">Outros</button>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button class="btn btn-sm btn-primary" onclick="app.toggleNavMenu('menu-excensial', event)">Excensial ▾</button>
+        <div id="menu-excensial" class="nav-menu hidden">
+          <button onclick="app.openCompendium('Nivel')">Nivel</button>
+          <button onclick="app.openCompendium('Atributo')">Atributo</button>
+          <button onclick="app.openCompendium('Perícias')">Perícias</button>
+          <button onclick="app.openCompendium('Maestria')">Maestria</button>
+          <button onclick="app.openCompendium('Pontos essenciais')">Pontos essenciais</button>
+        </div>
+      </div>
+
+      <button class="btn btn-sm btn-primary" onclick="app.openCompendium('Cenas')">Cenas</button>
+      <button class="btn btn-sm btn-primary" onclick="app.openCompendium('Habilidades')">Habilidades</button>
+
+      <div class="nav-dropdown">
+        <button class="btn btn-sm btn-primary" onclick="app.toggleNavMenu('menu-sentidos', event)">Sentidos ▾</button>
+        <div id="menu-sentidos" class="nav-menu hidden">
+          <button onclick="app.openCompendium('Condições')">Condições</button>
+          <button onclick="app.openCompendium('Perigos')">Perigos</button>
+          <button onclick="app.openCompendium('Lesões')">Lesões</button>
+          <button onclick="app.openCompendium('Insanidade')">Insanidade</button>
+          <button onclick="app.openCompendium('Morrendo')">Morrendo</button>
+        </div>
+      </div>
+
+      <button class="btn btn-sm btn-primary" onclick="app.openCompendium('Inspiração')">Inspiração</button>
+    </nav>
+
+    <div class="workspace-grid">
+      <!-- LEFT COLUMN: WORLD MAP + CONNECTED PLAYERS & NPCS -->
+      <div>
+        <div class="card-medieval" style="margin-bottom: 16px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+            <div>
+              <h2 id="ws-world-title" class="medieval-title" style="font-size:1.25rem;">Mundo</h2>
+              <span id="ws-share-code" style="font-size:0.76rem; color:var(--gold-muted);">Código: ---</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <label class="btn btn-sm btn-primary" style="cursor:pointer;">
+                🗺️ Carregar Mapa
+                <input type="file" accept="image/*" class="hidden" onchange="app.uploadWorldMap(event)" />
+              </label>
+              <button class="btn btn-sm" onclick="app.zoomMasterMap(0.15)">+</button>
+              <button class="btn btn-sm" onclick="app.zoomMasterMap(-0.15)">-</button>
+              <button class="btn btn-sm btn-primary" onclick="app.openShareModal(app.activeWorldId)">🔗 Link Players</button>
+            </div>
+          </div>
+
+          <div class="map-frame" id="master-map-frame">
+            <button id="master-map-eye" class="eye-btn hidden" onclick="app.toggleProjectImage(app.currentWorld().mapImage, 'Mapa do Mundo')" title="Mostrar aos Players em tempo real">
+              👁️ Mostrar
+            </button>
+            <img id="master-map-img" class="hidden" alt="Mapa do Mundo" />
+            <div id="master-map-empty" style="color:var(--gold-muted); font-family:var(--font-serif); font-size:0.88rem; padding:24px; text-align:center;">
+              Nenhum mapa carregado. Clique em "Carregar Mapa" acima.
+            </div>
+          </div>
+        </div>
+
+        <!-- Players Conectados & NPCs below the map -->
+        <div class="card-medieval">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px;">
+            <h3 class="medieval-title" style="font-size:1rem;">Players Conectados &amp; NPCs</h3>
+            <button class="btn btn-sm btn-primary" onclick="app.openAddEntityModal()">+ Adicionar NPC</button>
+          </div>
+          <div id="master-entities-list" class="entity-grid"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: INFINITE LOCATIONS LIST + SEARCH -->
+      <div class="card-medieval">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+          <h3 class="medieval-title" style="font-size:1.05rem;">Localidades do Mundo</h3>
+          <button class="btn btn-sm btn-primary" onclick="app.addLocationPrompt()">+ Local</button>
+        </div>
+
+        <input id="location-search-input" type="text" placeholder="🔍 Pesquisar localidade..." oninput="app.renderLocations()" />
+
+        <div id="locations-list-container" class="locations-scroll"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 5: PLAYER PORTAL (ONLY PLAYER JOINED TABLES) -->
+  <section id="screen-player-portal" class="container-main hidden">
+    <div class="card-medieval" style="max-width: 680px; margin: 0 auto 20px;">
+      <h2 class="medieval-title" style="font-size:1.25rem; margin-bottom:8px;">Entrar como Player em um Mundo</h2>
+      <p style="font-size:0.86rem; color:var(--gold-muted); margin-bottom:12px;">
+        Cole o link ou código de convite enviado pelo Mestre para abrir sua ficha de Player direto nessa mesa.
+      </p>
+      <form onsubmit="app.joinCampaignByInput(event)" style="display:flex; flex-wrap:wrap; gap:8px;">
+        <input id="player-join-input" type="text" required placeholder="Cole o link ou código de convite do Mestre..." style="flex:1; min-width:220px;" />
+        <button type="submit" class="btn btn-primary">Entrar na Mesa</button>
+      </form>
+    </div>
+
+    <div style="max-width: 680px; margin: 0 auto;">
+      <h3 class="medieval-title" style="font-size:1.05rem; margin-bottom:12px;">Suas Mesas como Player</h3>
+      <div id="player-saved-campaigns"></div>
+    </div>
+  </section>
+
+  <!-- SCREEN 6: PLAYER CHARACTER SETUP -->
+  <section id="screen-player-setup" class="container-main hidden">
+    <div class="card-medieval" style="max-width: 640px; margin: 0 auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <h2 class="medieval-title" style="font-size:1.3rem;">Ficha do Personagem</h2>
+        <span id="setup-world-label" class="badge-pill" style="font-size:0.7rem;">Mundo</span>
+      </div>
+      <p style="font-size:0.84rem; color:var(--gold-muted); margin-bottom:16px;">
+        Configure sua foto e identidade. Estas informações aparecerão acima do mapa e na mesa do Mestre em tempo real.
+      </p>
+
+      <form onsubmit="app.savePlayerProfile(event)" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+          <img id="setup-char-preview" class="player-photo-lg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2316120d'/%3E%3Ccircle cx='50' cy='36' r='18' fill='%239c8a66'/%3E%3Cpath d='M20 88 C20 66, 80 66, 80 88' fill='%239c8a66'/%3E%3C/svg%3E" alt="Foto do Personagem" />
+          <label class="btn btn-sm btn-primary" style="cursor:pointer;">
+            📷 Carregar Foto do Personagem
+            <input type="file" accept="image/*" class="hidden" onchange="app.handleSetupPhoto(event)" />
+          </label>
+        </div>
+
+        <div>
+          <label style="font-size:0.76rem; font-family:var(--font-serif); color:var(--gold-muted);">NOME DO PERSONAGEM</label>
+          <input id="setup-char-name" type="text" required placeholder="Ex: Kaelen" />
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap:10px;">
+          <div>
+            <label style="font-size:0.76rem; font-family:var(--font-serif); color:var(--gold-muted);">RAÇA</label>
+            <input id="setup-char-race" type="text" required placeholder="Ex: Elfo" />
+          </div>
+          <div>
+            <label style="font-size:0.76rem; font-family:var(--font-serif); color:var(--gold-muted);">ORIGEM</label>
+            <input id="setup-char-origin" type="text" required placeholder="Ex: Nobre" />
+          </div>
+          <div>
+            <label style="font-size:0.76rem; font-family:var(--font-serif); color:var(--gold-muted);">CLASSE</label>
+            <input id="setup-char-class" type="text" required placeholder="Ex: Ocultista" />
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
+          <button type="button" class="btn" onclick="app.backToPlayerPortal()">Mesas</button>
+          <button type="submit" class="btn btn-primary">Confirmar e Entrar na Mesa</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- SCREEN 7: PLAYER ACTIVE WORKSPACE -->
+  <section id="screen-player-workspace" class="player-shell hidden">
+    <!-- Hero Card: Portrait centered (vitals below photo) / Landscape (all stats beside photo) -->
+    <div class="player-hero-card">
+      <div class="player-left-col">
+        <img id="pl-photo" class="player-photo-lg" alt="Personagem" />
+      </div>
+
+      <div class="player-right-col">
+        <!-- PV, Sanidade, Esforço, and Limite De PE right below Esforço -->
+        <div class="portrait-vitals-stack" style="max-width:540px;">
+          <div class="vital-row">
+            <span class="vital-label" style="color:#e38686;">❤️ PV</span>
+            <div class="vital-inputs">
+              <input id="pl-hp-cur" type="number" onchange="app.updatePlayerVital('hp', this.value)" />
+              <span>/</span>
+              <input id="pl-hp-max" type="number" onchange="app.updatePlayerVital('hpMax', this.value)" />
+            </div>
+          </div>
+
+          <div class="vital-row">
+            <span class="vital-label" style="color:#8cc4e8;">🧠 Sanidade</span>
+            <div class="vital-inputs">
+              <input id="pl-san-cur" type="number" onchange="app.updatePlayerVital('san', this.value)" />
+              <span>/</span>
+              <input id="pl-san-max" type="number" onchange="app.updatePlayerVital('sanMax', this.value)" />
+            </div>
+          </div>
+
+          <div class="vital-row">
+            <span class="vital-label" style="color:#e8ba74;">⚡ Esforço</span>
+            <div class="vital-inputs">
+              <input id="pl-pe-cur" type="number" onchange="app.updatePlayerVital('pe', this.value)" />
+              <span>/</span>
+              <input id="pl-pe-max" type="number" onchange="app.updatePlayerVital('peMax', this.value)" />
+            </div>
+          </div>
+
+          <div class="pe-limit-box">
+            <span class="vital-label" style="color:var(--gold-bright);">Limite De PE:</span>
+            <input id="pl-pe-limit" type="number" onchange="app.updatePlayerVital('peLimit', this.value)" />
+          </div>
+        </div>
+
+        <div class="player-identity-row" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; margin-top:4px;">
+          <h2 id="pl-name" class="medieval-title" style="font-size:1.75rem;">Personagem</h2>
+          <span id="pl-world-badge" class="badge-pill" style="border-color: var(--emerald-bright); color: #9be0b5;">Mundo</span>
+        </div>
+
+        <div class="player-badges-row" style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
+          <span id="pl-race-badge" class="badge-pill">Raça: ---</span>
+          <span id="pl-origin-badge" class="badge-pill">Origem: ---</span>
+          <span id="pl-class-badge" class="badge-pill">Classe: ---</span>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;">
+          <button class="btn btn-sm" onclick="app.editCurrentPlayer()">✎ Editar Personagem</button>
+          <button class="btn btn-sm" onclick="app.backToPlayerPortal()">← Mesas</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carousel Navigation Bar with Left & Right Arrows -->
+    <div class="carousel-bar">
+      <button class="carousel-arrow" onclick="app.cyclePlayerTab(-1)" title="Aba Anterior">◀</button>
+      <div class="carousel-dots">
+        <button id="ptab-btn-0" class="tab-chip active" onclick="app.setPlayerTab(0)">Mapa, Atributos &amp; Notas</button>
+        <button id="ptab-btn-1" class="tab-chip" onclick="app.setPlayerTab(1)">Habilidades</button>
+        <button id="ptab-btn-2" class="tab-chip" onclick="app.setPlayerTab(2)">Equipamentos</button>
+      </div>
+      <button class="carousel-arrow" onclick="app.cyclePlayerTab(1)" title="Próxima Aba">▶</button>
+    </div>
+
+    <!-- TAB 0: MAP + LEVEL / ATTRIBUTES / ALPHABETICAL SKILLS + PLAYER NOTES + LIVE NPCs -->
+    <div id="player-tab-0">
+      <!-- Collapsible / Zoomable World Map -->
+      <div class="card-medieval" style="margin-bottom: 16px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+          <h3 id="pl-map-title" class="medieval-title" style="font-size:1.05rem;">Mapa do Mundo</h3>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm" onclick="app.zoomPlayerMap(0.15)">+</button>
+            <button class="btn btn-sm" onclick="app.zoomPlayerMap(-0.15)">-</button>
+            <button id="pl-map-toggle-btn" class="btn btn-sm btn-primary" onclick="app.togglePlayerMap()">Diminuir Mapa</button>
+          </div>
+        </div>
+
+        <div id="pl-map-container" class="map-frame" style="max-height: 380px;">
+          <img id="pl-map-img" class="hidden" alt="Mapa Compartilhado" />
+          <div id="pl-map-empty" style="color:var(--gold-muted); font-family:var(--font-serif); font-size:0.86rem; padding:20px;">
+            O Mestre ainda não revelou o mapa deste mundo.
+          </div>
+        </div>
+      </div>
+
+      <!-- Level (Centered at Top) + Attributes (0..5 with Dice Rules) & Alphabetical Skills -->
+      <div class="card-medieval" style="margin-bottom: 16px;">
+        <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding-bottom:14px; border-bottom:1px solid var(--border-ornate);">
+          <span class="medieval-subtitle" style="font-size:0.7rem; margin-bottom:6px;">Progressão</span>
+          <div style="display:flex; align-items:center; gap:12px; background:var(--bg-input); border:1px solid var(--gold-muted); padding:8px 18px; border-radius:6px;">
+            <span class="medieval-title" style="font-size:1.05rem;">Nível</span>
+            <button class="btn btn-sm" onclick="app.stepPlayerLevel(-1)">-</button>
+            <input id="pl-level-input" type="number" min="0" style="width:62px; text-align:center; font-weight:bold; font-size:1.05rem;" onchange="app.setPlayerLevel(this.value)" />
+            <button class="btn btn-sm" onclick="app.stepPlayerLevel(1)">+</button>
+          </div>
+        </div>
+
+        <div class="attr-skills-grid">
+          <!-- Left: Attributes (Físico, Mente, Emoção) clamped 0 to 5 -->
+          <div>
+            <h3 class="medieval-title" style="font-size:1rem; margin-bottom:10px;">Atributos (0 a 5)</h3>
+            <div id="pl-attributes-container"></div>
+          </div>
+
+          <!-- Right: Alphabetical Skills List -->
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+              <h3 class="medieval-title" style="font-size:1rem;">Perícias (A–Z)</h3>
+              <span style="font-size:0.72rem; color:var(--gold-muted); font-family:var(--font-serif);">Ordem Alfabética</span>
+            </div>
+
+            <form onsubmit="app.addPlayerSkill(event)" style="display:flex; gap:6px; margin-bottom:10px;">
+              <input id="new-skill-name" type="text" required placeholder="Nome da perícia..." style="flex:1;" />
+              <input id="new-skill-val" type="text" placeholder="+5" style="width:68px; text-align:center;" />
+              <button type="submit" class="btn btn-primary btn-sm">+ Add</button>
+            </form>
+
+            <div id="pl-skills-list" style="max-height: 340px; overflow-y:auto;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Player Personal Notes below Attributes -->
+      <div class="card-medieval" style="margin-bottom: 16px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+          <h3 class="medieval-title" style="font-size:1.05rem;">Anotações do Player</h3>
+          <span style="font-size:0.74rem; color:var(--gold-muted);">Salvo automaticamente</span>
+        </div>
+        <textarea id="pl-notes-area" rows="6" placeholder="Escreva aqui suas anotações de sessão, pistas, nomes de NPCs e objetivos..." oninput="app.updatePlayerNotes(this.value)"></textarea>
+      </div>
+
+      <!-- Live NPCs & Party Members on Table (Synced from Master) -->
+      <div class="card-medieval">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+          <h3 class="medieval-title" style="font-size:1rem;">Personagens &amp; NPCs na Mesa</h3>
+          <span style="font-size:0.72rem; color:var(--gold-muted);">Sincronizado ao vivo com o Mestre</span>
+        </div>
+        <div id="player-table-entities" class="entity-grid"></div>
+      </div>
+    </div>
+
+    <!-- TAB 1: HABILIDADES -->
+    <div id="player-tab-1" class="hidden">
+      <div class="card-medieval">
+        <h3 class="medieval-title" style="font-size:1.15rem; margin-bottom:12px;">Habilidades &amp; Poderes</h3>
+        <form onsubmit="app.addPlayerAbility(event)" style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px; background:var(--bg-input); padding:12px; border:1px solid var(--border-ornate); border-radius:6px;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <input id="ab-name" type="text" required placeholder="Nome da Habilidade" style="flex:1; min-width:180px;" />
+            <input id="ab-cost" type="text" placeholder="Custo (ex: 2 PE)" style="width:130px;" />
+          </div>
+          <textarea id="ab-desc" rows="2" placeholder="Descrição e efeitos da habilidade..."></textarea>
+          <button type="submit" class="btn btn-primary btn-sm" style="align-self:flex-end;">+ Adicionar Habilidade</button>
+        </form>
+        <div id="pl-abilities-list"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: EQUIPAMENTOS WITH AUTOMATIC PESO & CARGA (+ INCREASES, PLAIN DECREASES) -->
+    <div id="player-tab-2" class="hidden">
+      <div class="card-medieval">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+          <h3 class="medieval-title" style="font-size:1.15rem;">Equipamentos</h3>
+
+          <!-- Live Carga & Peso Indicators beside section title -->
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <div style="background:var(--bg-input); border:1px solid var(--gold-muted); padding:6px 12px; border-radius:5px; font-size:0.82rem;">
+              <span style="font-family:var(--font-serif); color:var(--gold-muted);">CARGA:</span>
+              <strong id="pl-carga-display" style="color:var(--gold-bright); margin-left:4px;">10 / 10</strong>
+              <button class="btn btn-sm" style="padding:2px 6px; margin-left:6px;" onclick="app.editBaseCapacity('carga')" title="Editar Carga Base">✎</button>
+            </div>
+            <div style="background:var(--bg-input); border:1px solid var(--gold-muted); padding:6px 12px; border-radius:5px; font-size:0.82rem;">
+              <span style="font-family:var(--font-serif); color:var(--gold-muted);">PESO:</span>
+              <strong id="pl-peso-display" style="color:var(--gold-bright); margin-left:4px;">20 / 20</strong>
+              <button class="btn btn-sm" style="padding:2px 6px; margin-left:6px;" onclick="app.editBaseCapacity('peso')" title="Editar Peso Base">✎</button>
+            </div>
+          </div>
+        </div>
+
+        <form onsubmit="app.addPlayerEquipment(event)" style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px; background:var(--bg-input); padding:14px; border:1px solid var(--border-ornate); border-radius:6px;">
+          <input id="eq-name" type="text" required placeholder="Nome do item ou mochila (ex: Espada Longa, Mochila Cargueira)" />
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:10px;">
+            <div>
+              <label style="font-size:0.72rem; font-family:var(--font-serif); color:var(--gold-muted); display:block; margin-bottom:4px;">
+                CARGA (ex: 2 diminui | +5 aumenta)
+              </label>
+              <div style="display:flex; gap:4px;">
+                <button type="button" class="btn btn-sm" onclick="app.prefixField('eq-carga', '-')" title="Diminuir Carga">-</button>
+                <button type="button" class="btn btn-sm btn-primary" onclick="app.prefixField('eq-carga', '+')" title="Aumentar Carga (+)">+</button>
+                <input id="eq-carga" type="text" placeholder="0 ou +2" />
+              </div>
+            </div>
+
+            <div>
+              <label style="font-size:0.72rem; font-family:var(--font-serif); color:var(--gold-muted); display:block; margin-bottom:4px;">
+                PESO (ex: 3 diminui | +10 aumenta)
+              </label>
+              <div style="display:flex; gap:4px;">
+                <button type="button" class="btn btn-sm" onclick="app.prefixField('eq-peso', '-')" title="Diminuir Peso">-</button>
+                <button type="button" class="btn btn-sm btn-primary" onclick="app.prefixField('eq-peso', '+')" title="Aumentar Peso (+)">+</button>
+                <input id="eq-peso" type="text" placeholder="0 ou +5" />
+              </div>
+            </div>
+          </div>
+
+          <input id="eq-notes" type="text" placeholder="Descrição, dano ou bônus (opcional)" />
+          <button type="submit" class="btn btn-primary btn-sm" style="align-self:flex-end;">+ Adicionar Equipamento</button>
+        </form>
+
+        <div id="pl-equipment-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL FOR COMPENDIUM / LOCATION DETAILS / FOCUS VIEW / SHARE -->
+  <div id="app-modal" class="modal-backdrop hidden" onclick="if(event.target===this) app.closeModal()">
+    <div class="modal-panel" id="app-modal-content"></div>
+  </div>
+
+  <!-- NON-BLOCKING FLOATING EYE PROJECTION ON PLAYER SCREEN -->
+  <div id="floating-projection" class="floating-projection hidden">
+    <div class="floating-proj-header">
+      <span id="proj-title">👁️ Visão do Mestre</span>
+      <div style="display:flex; gap:4px;">
+        <button class="btn btn-sm" style="padding:2px 6px;" onclick="app.toggleExpandProjection()">⤢</button>
+        <button class="btn btn-sm btn-danger" style="padding:2px 6px;" onclick="app.hideProjectionLocally()">✕</button>
+      </div>
+    </div>
+    <div class="floating-proj-body">
+      <img id="proj-img" alt="Projeção do Mestre" />
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDK + Cross-Device Real-Time WebSocket Room Bridge -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+/* ================= AMBIENT GOLDEN EMBERS ================= */
+(function initEmbers() {
+  const canvas = document.getElementById('ember-canvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles = [];
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  for (let i = 0; i < 42; i++) {
+    particles.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.8 + 0.6,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: -(Math.random() * 0.35 + 0.1),
+      alpha: Math.random() * 0.6 + 0.15
+    });
+  }
+  function tick() {
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.y < -5) { p.y = h + 5; p.x = Math.random() * w; }
+      if (p.x < -5) p.x = w + 5;
+      if (p.x > w + 5) p.x = -5;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(216, 185, 122, ${p.alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+/* ================= INDEXEDDB + LOCALSTORAGE VAULT ================= */
+const VaultDB = {
+  dbName: 'MentallyRPG_VaultDB_v5',
+  storeName: 'account_vaults',
+  db: null,
+  async open() {
+    if (this.db) return this.db;
+    return new Promise((resolve) => {
+      if (!window.indexedDB) return resolve(null);
+      const req = indexedDB.open(this.dbName, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(this.storeName)) {
+          db.createObjectStore(this.storeName);
+        }
+      };
+      req.onsuccess = (e) => { this.db = e.target.result; resolve(this.db); };
+      req.onerror = () => resolve(null);
+    });
+  },
+  async get(key) {
+    const db = await this.open();
+    if (db) {
+      const val = await new Promise((resolve) => {
+        try {
+          const tx = db.transaction(this.storeName, 'readonly');
+          const req = tx.objectStore(this.storeName).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch (err) { resolve(null); }
+      });
+      if (val) return val;
+    }
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  },
+  async set(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (e) {}
+    const db = await this.open();
+    if (db) {
+      await new Promise((resolve) => {
+        try {
+          const tx = db.transaction(this.storeName, 'readwrite');
+          tx.objectStore(this.storeName).put(value, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (err) { resolve(false); }
+      });
+    }
+  }
+};
+
+/* ================= CROSS-DEVICE REAL-TIME ROOM BRIDGE ================= */
+const LiveSync = {
+  fsDb: null,
+  fsAuth: null,
+  fsReady: false,
+  appId: typeof __app_id !== 'undefined' ? __app_id : 'mentally-rpg-app',
+  ws: null,
+  activeCode: null,
+  unsubFirestore: null,
+  clientId: 'cli_' + Math.random().toString(36).slice(2, 10),
+  onRemoteUpdate: null,
+
+  async initCloud() {
+    try {
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        const cfg = JSON.parse(__firebase_config);
+        const fbApp = initializeApp(cfg);
+        this.fsAuth = getAuth(fbApp);
+        this.fsDb = getFirestore(fbApp);
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(this.fsAuth, __initial_auth_token);
+        } else {
+          await signInAnonymously(this.fsAuth);
+        }
+        this.fsReady = true;
+      }
+    } catch (e) {
+      this.fsReady = false;
+    }
+  },
+
+  joinRoom(code, onUpdate) {
+    const cleanCode = String(code || '').trim().toUpperCase();
+    if (!cleanCode) return;
+    this.onRemoteUpdate = onUpdate;
+
+    if (this.activeCode === cleanCode) return;
+    this.leaveRoom();
+    this.activeCode = cleanCode;
+
+    // 1. Firestore real-time room listener (if configured)
+    if (this.fsReady && this.fsDb && this.fsAuth?.currentUser) {
+      try {
+        const roomRef = doc(this.fsDb, 'artifacts', this.appId, 'public', 'data', 'mentally_rooms', cleanCode);
+        this.unsubFirestore = onSnapshot(roomRef, (snap) => {
+          if (snap.exists()) {
+            const payload = snap.data();
+            if (payload && payload.senderId !== this.clientId && this.onRemoteUpdate) {
+              this.onRemoteUpdate(payload);
+            }
+          }
+        }, () => {});
+      } catch (e) {}
+    }
+
+    // 2. Public WebSocket/MQTT over WSS relay for instant cross-device sync anywhere
+    this.connectWebSocketRelay(cleanCode);
+  },
+
+  connectWebSocketRelay(code) {
+    try {
+      const topic = `mentally_rpg_v5_room_${code}`;
+      const ws = new WebSocket('wss://broker.emqx.io:8084/mqtt');
+      this.ws = ws;
+
+      ws.onopen = () => {
+        // Send minimal MQTT v3.1.1 CONNECT packet
+        const cid = 'mnt_' + Math.random().toString(36).slice(2, 10);
+        const enc = new TextEncoder();
+        const cidBytes = enc.encode(cid);
+        const proto = new Uint8Array([0x00, 0x04, 0x4D, 0x51, 0x54, 0x54, 0x04, 0x02, 0x00, 0x3C]);
+        const remLen = proto.length + 2 + cidBytes.length;
+        const pkt = new Uint8Array(2 + remLen);
+        pkt[0] = 0x10;
+        pkt[1] = remLen;
+        pkt.set(proto, 2);
+        pkt[2 + proto.length] = (cidBytes.length >> 8) & 0xff;
+        pkt[3 + proto.length] = cidBytes.length & 0xff;
+        pkt.set(cidBytes, 4 + proto.length);
+        ws.send(pkt);
+
+        // Subscribe to room topic after brief handshake
+        setTimeout(() => {
+          if (ws.readyState !== WebSocket.OPEN) return;
+          const tBytes = enc.encode(topic);
+          const subRem = 2 + 2 + tBytes.length + 1;
+          const sub = new Uint8Array(2 + subRem);
+          sub[0] = 0x82;
+          sub[1] = subRem;
+          sub[2] = 0x00; sub[3] = 0x01;
+          sub[4] = (tBytes.length >> 8) & 0xff;
+          sub[5] = tBytes.length & 0xff;
+          sub.set(tBytes, 6);
+          sub[6 + tBytes.length] = 0x00;
+          ws.send(sub);
+          this.updateStatusBadge(true);
+        }, 250);
+      };
+
+      ws.onmessage = async (ev) => {
+        try {
+          const buf = ev.data instanceof Blob ? new Uint8Array(await ev.data.arrayBuffer()) : new Uint8Array(ev.data);
+          const pktType = buf[0] & 0xf0;
+          if (pktType === 0x30) {
+            // MQTT PUBLISH packet: parse variable length header
+            let idx = 1, mult = 1, rem = 0, b;
+            do {
+              b = buf[idx++];
+              rem += (b & 127) * mult;
+              mult *= 128;
+            } while ((b & 128) !== 0);
+            const tLen = (buf[idx] << 8) | buf[idx + 1];
+            idx += 2 + tLen;
+            if ((buf[0] & 0x06) > 0) idx += 2;
+            const jsonStr = new TextDecoder().decode(buf.slice(idx));
+            const msg = JSON.parse(jsonStr);
+            if (msg && msg.senderId !== this.clientId && this.onRemoteUpdate) {
+              this.onRemoteUpdate(msg);
+            }
+          }
+        } catch (e) {}
+      };
+
+      ws.onclose = () => {
+        if (this.activeCode === code) {
+          setTimeout(() => {
+            if (this.activeCode === code) this.connectWebSocketRelay(code);
+          }, 3000);
+        }
+      };
+    } catch (e) {}
+  },
+
+  async broadcast(code, payloadObj) {
+    const cleanCode = String(code || '').trim().toUpperCase();
+    if (!cleanCode) return;
+    const envelope = {
+      ...payloadObj,
+      senderId: this.clientId,
+      ts: Date.now()
+    };
+
+    // 1. Firestore sync
+    if (this.fsReady && this.fsDb && this.fsAuth?.currentUser) {
+      try {
+        const roomRef = doc(this.fsDb, 'artifacts', this.appId, 'public', 'data', 'mentally_rooms', cleanCode);
+        await setDoc(roomRef, envelope, { merge: true });
+      } catch (e) {}
+    }
+
+    // 2. WebSocket MQTT PUBLISH
+    if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+      try {
+        const topic = `mentally_rpg_v5_room_${cleanCode}`;
+        const enc = new TextEncoder();
+        const tBytes = enc.encode(topic);
+        const pBytes = enc.encode(JSON.stringify(envelope));
+        const remLen = 2 + tBytes.length + pBytes.length;
+
+        // Encode MQTT remaining length
+        const lenBytes = [];
+        let x = remLen;
+        do {
+          let digit = x % 128;
+          x = Math.floor(x / 128);
+          if (x > 0) digit |= 0x80;
+          lenBytes.push(digit);
+        } while (x > 0);
+
+        const pkt = new Uint8Array(1 + lenBytes.length + remLen);
+        pkt[0] = 0x30;
+        pkt.set(lenBytes, 1);
+        let offset = 1 + lenBytes.length;
+        pkt[offset++] = (tBytes.length >> 8) & 0xff;
+        pkt[offset++] = tBytes.length & 0xff;
+        pkt.set(tBytes, offset);
+        offset += tBytes.length;
+        pkt.set(pBytes, offset);
+        this.ws.send(pkt);
+      } catch (e) {}
+    }
+  },
+
+  leaveRoom() {
+    this.activeCode = null;
+    if (this.unsubFirestore) {
+      try { this.unsubFirestore(); } catch (e) {}
+      this.unsubFirestore = null;
+    }
+    if (this.ws) {
+      try { this.ws.close(); } catch (e) {}
+      this.ws = null;
+    }
+  },
+
+  updateStatusBadge(online) {
+    const el = document.getElementById('realtime-status');
+    if (el) {
+      el.innerHTML = online
+        ? `<span class="live-dot"></span>Sala ao Vivo Conectada`
+        : `<span class="live-dot" style="background:var(--amber-bright);"></span>Modo Local`;
+    }
+  }
+};
+
+/* ================= MAIN APPLICATION ================= */
+const app = {
+  user: null,
+  vault: { masterWorlds: [], playerWorlds: [] },
+  activeWorldId: null,
+  activeMode: null, // 'master' | 'player'
+  pendingInvite: null,
+  masterZoom: 1,
+  playerZoom: 1,
+  playerMapMinimized: false,
+  playerTabIndex: 0,
+  setupPhotoData: '',
+  dismissedProjectionSrc: '',
+  bc: ('BroadcastChannel' in window) ? new BroadcastChannel('mentally_rpg_live_channel') : null,
+
+  async init() {
+    await LiveSync.initCloud();
+    this.pendingInvite = this.extractInviteFromUrl();
+    if (this.pendingInvite) {
+      document.getElementById('invite-alert-banner').classList.remove('hidden');
+    }
+
+    this.renderRecentAccounts();
+
+    window.addEventListener('hashchange', () => {
+      const inv = this.extractInviteFromUrl();
+      if (inv) {
+        this.pendingInvite = inv;
+        if (this.user) {
+          this.enterDirectPlayerInvite(inv);
+        } else {
+          document.getElementById('invite-alert-banner').classList.remove('hidden');
+        }
+      }
+    });
+
+    if (this.bc) {
+      this.bc.onmessage = (ev) => {
+        if (ev.data && ev.data.type === 'WORLD_SYNC') {
+          this.handleIncomingWorldSync(ev.data.world);
+        }
+      };
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key && e.key.startsWith('mentally_public_world_')) {
+        try {
+          const w = JSON.parse(e.newValue);
+          if (w) this.handleIncomingWorldSync(w);
+        } catch (err) {}
+      }
+    });
+
+    // Restore active Google session if present
+    const savedUser = localStorage.getItem('mentally_active_google_user');
+    if (savedUser) {
+      try {
+        const u = JSON.parse(savedUser);
+        if (u && u.email) {
+          await this.loginWithGoogleAccount(u.email, u.name);
+        }
+      } catch (e) {}
+    }
+  },
+
+  normalizeEmail(email) {
+    return String(email || '').trim().toLowerCase();
+  },
+
+  vaultKeyFor(email) {
+    return 'mentally_google_vault_' + this.normalizeEmail(email);
+  },
+
+  getRecentAccounts() {
+    try {
+      return JSON.parse(localStorage.getItem('mentally_google_recent') || '[]');
+    } catch (e) { return []; }
+  },
+
+  saveRecentAccount(email, name) {
+    const clean = this.normalizeEmail(email);
+    let list = this.getRecentAccounts().filter(a => a.email !== clean);
+    list.unshift({ email: clean, name: name || clean.split('@')[0] });
+    localStorage.setItem('mentally_google_recent', JSON.stringify(list.slice(0, 6)));
+  },
+
+  renderRecentAccounts() {
+    const list = this.getRecentAccounts();
+    const box = document.getElementById('recent-accounts-box');
+    const container = document.getElementById('recent-accounts-list');
+    if (!list.length) {
+      box.classList.add('hidden');
+      return;
+    }
+    box.classList.remove('hidden');
+    container.innerHTML = list.map(acc => `
+      <div class="recent-account-chip" onclick="app.loginWithGoogleAccount('${acc.email}', '${this.escapeHtml(acc.name)}')">
+        <div>
+          <div style="font-family:var(--font-serif); font-size:0.84rem; color:var(--gold-bright);">${this.escapeHtml(acc.name)}</div>
+          <div style="font-size:0.75rem; color:var(--gold-muted);">${this.escapeHtml(acc.email)}</div>
+        </div>
+        <span style="font-family:var(--font-serif); font-size:0.75rem; color:var(--gold-primary);">Entrar →</span>
+      </div>
+    `).join('');
+  },
+
+  handleEmailLogin(e) {
+    e.preventDefault();
+    const email = document.getElementById('login-email').value;
+    const name = document.getElementById('login-name').value;
+    this.loginWithGoogleAccount(email, name);
+  },
+
+  async loginWithGoogleAccount(email, name) {
+    const cleanEmail = this.normalizeEmail(email);
+    const displayName = (name && name.trim()) ? name.trim() : cleanEmail.split('@')[0];
+    this.user = { email: cleanEmail, name: displayName };
+    this.saveRecentAccount(cleanEmail, displayName);
+    localStorage.setItem('mentally_active_google_user', JSON.stringify(this.user));
+
+    const stored = await VaultDB.get(this.vaultKeyFor(cleanEmail));
+    if (stored && (Array.isArray(stored.masterWorlds) || Array.isArray(stored.playerWorlds))) {
+      this.vault = {
+        masterWorlds: Array.isArray(stored.masterWorlds) ? stored.masterWorlds : [],
+        playerWorlds: Array.isArray(stored.playerWorlds) ? stored.playerWorlds : []
+      };
+    } else {
+      this.vault = { masterWorlds: [], playerWorlds: [] };
+      await this.persistVault();
+    }
+
+    this.vault.masterWorlds.forEach(w => this.publishWorldToRegistry(w, false));
+
+    document.getElementById('user-avatar').textContent = displayName.charAt(0).toUpperCase();
+    document.getElementById('user-display-name').textContent = displayName;
+    document.getElementById('user-display-email').textContent = cleanEmail;
+    document.getElementById('top-bar').classList.remove('hidden');
+
+    if (this.pendingInvite) {
+      const inv = this.pendingInvite;
+      this.pendingInvite = null;
+      await this.enterDirectPlayerInvite(inv);
+      return;
+    }
+
+    document.getElementById('btn-switch-role').classList.remove('hidden');
+    this.showScreen('screen-role');
+  },
+
+  logout() {
+    LiveSync.leaveRoom();
+    this.user = null;
+    this.activeWorldId = null;
+    this.activeMode = null;
+    localStorage.removeItem('mentally_active_google_user');
+    document.getElementById('top-bar').classList.add('hidden');
+    document.getElementById('floating-projection').classList.add('hidden');
+    this.renderRecentAccounts();
+    this.showScreen('screen-login');
+  },
+
+  switchRole() {
+    LiveSync.leaveRoom();
+    document.getElementById('floating-projection').classList.add('hidden');
+    this.activeWorldId = null;
+    this.activeMode = null;
+    this.showScreen('screen-role');
+  },
+
+  showScreen(id) {
+    const screens = [
+      'screen-login', 'screen-role', 'screen-master-list',
+      'screen-master-workspace', 'screen-player-portal',
+      'screen-player-setup', 'screen-player-workspace'
+    ];
+    screens.forEach(s => document.getElementById(s).classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+  },
+
+  async persistVault(broadcastLive = true) {
+    if (!this.user) return;
+    const ind = document.getElementById('save-indicator');
+    if (ind) ind.textContent = '⏳ Salvando...';
+    await VaultDB.set(this.vaultKeyFor(this.user.email), this.vault);
+    const w = this.currentWorld();
+    if (w) {
+      await this.publishWorldToRegistry(w, broadcastLive);
+    }
+    if (ind) ind.textContent = '✦ Salvo (' + this.user.email + ')';
+  },
+
+  async publishWorldToRegistry(world, broadcastLive = true) {
+    if (!world || !world.code) return;
+    const code = world.code.toUpperCase();
+    try {
+      localStorage.setItem('mentally_public_world_' + code, JSON.stringify(world));
+    } catch (e) {}
+    await VaultDB.set('mentally_public_world_' + code, world);
+    if (this.bc) {
+      this.bc.postMessage({ type: 'WORLD_SYNC', world });
+    }
+    if (broadcastLive) {
+      await LiveSync.broadcast(code, {
+        kind: this.activeMode === 'player' ? 'PLAYER_UPDATE' : 'MASTER_UPDATE',
+        worldCode: code,
+        worldName: world.name,
+        mapImage: world.mapImage || '',
+        projectedImage: world.projectedImage || null,
+        entities: world.entities || [],
+        playerEntry: this.activeMode === 'player' && this.user
+          ? (world.entities || []).find(e => e.ownerEmail === this.user.email) || null
+          : null
+      });
+    }
+  },
+
+  connectWorldLive(world) {
+    if (!world || !world.code) return;
+    LiveSync.joinRoom(world.code, async (msg) => {
+      if (!msg || msg.worldCode !== world.code.toUpperCase()) return;
+
+      if (msg.kind === 'PLAYER_UPDATE' && msg.playerEntry) {
+        // Merge incoming player status/photo into Master's (and party's) entities list
+        if (!world.entities) world.entities = [];
+        const idx = world.entities.findIndex(e => e.ownerEmail === msg.playerEntry.ownerEmail);
+        if (idx === -1) world.entities.push(msg.playerEntry);
+        else world.entities[idx] = msg.playerEntry;
+      } else if (msg.kind === 'MASTER_UPDATE') {
+        // Master updated map, eye projection, or NPCs
+        if (typeof msg.mapImage === 'string') world.mapImage = msg.mapImage;
+        world.projectedImage = msg.projectedImage || null;
+        if (Array.isArray(msg.entities)) {
+          // Keep current player's own up-to-date local entity while merging Master's NPCs & other players
+          const myEmail = this.user?.email;
+          const myLocalEnt = myEmail ? (world.entities || []).find(e => e.ownerEmail === myEmail) : null;
+          world.entities = msg.entities.map(ent => {
+            if (myLocalEnt && ent.ownerEmail === myEmail) return myLocalEnt;
+            return ent;
+          });
+          if (myLocalEnt && !world.entities.some(e => e.ownerEmail === myEmail)) {
+            world.entities.push(myLocalEnt);
+          }
+        }
+      } else if (msg.kind === 'PLAYER_PING_REQUEST' && this.activeMode === 'master') {
+        // A player just joined the room—push current Master state immediately!
+        await this.publishWorldToRegistry(world, true);
+      }
+
+      if (this.user) {
+        await VaultDB.set(this.vaultKeyFor(this.user.email), this.vault);
+      }
+
+      if (this.activeWorldId === world.id) {
+        if (this.activeMode === 'master' && !document.getElementById('screen-master-workspace').classList.contains('hidden')) {
+          this.renderMasterMap();
+          this.renderMasterEntities();
+        } else if (this.activeMode === 'player' && !document.getElementById('screen-player-workspace').classList.contains('hidden')) {
+          this.renderPlayerWorkspace();
+        }
+      }
+    });
+
+    // If Player just connected, request latest map/projection/NPCs from Master
+    if (this.activeMode === 'player') {
+      setTimeout(() => {
+        LiveSync.broadcast(world.code, {
+          kind: 'PLAYER_PING_REQUEST',
+          worldCode: world.code.toUpperCase()
+        });
+      }, 600);
+    }
+  },
+
+  async handleIncomingWorldSync(world) {
+    if (!world || !world.code) return;
+    const code = world.code.toUpperCase();
+
+    const mIdx = this.vault.masterWorlds.findIndex(w => w.code.toUpperCase() === code);
+    if (mIdx !== -1) {
+      this.vault.masterWorlds[mIdx] = world;
+    }
+    const pIdx = this.vault.playerWorlds.findIndex(w => w.code.toUpperCase() === code);
+    if (pIdx !== -1) {
+      const localSheet = this.vault.playerWorlds[pIdx].playerSheets?.[this.user?.email];
+      this.vault.playerWorlds[pIdx] = world;
+      if (localSheet && this.user) {
+        if (!this.vault.playerWorlds[pIdx].playerSheets) this.vault.playerWorlds[pIdx].playerSheets = {};
+        this.vault.playerWorlds[pIdx].playerSheets[this.user.email] = localSheet;
+      }
+    }
+    if (this.user && (mIdx !== -1 || pIdx !== -1)) {
+      await VaultDB.set(this.vaultKeyFor(this.user.email), this.vault);
+    }
+
+    if (this.activeWorldId === world.id) {
+      if (this.activeMode === 'master' && !document.getElementById('screen-master-workspace').classList.contains('hidden')) {
+        this.renderMasterMap();
+        this.renderMasterEntities();
+      } else if (this.activeMode === 'player' && !document.getElementById('screen-player-workspace').classList.contains('hidden')) {
+        this.renderPlayerWorkspace();
+      }
+    }
+  },
+
+  selectRole(role) {
+    this.activeMode = role;
+    if (role === 'master') {
+      this.renderMasterCampaigns();
+      this.showScreen('screen-master-list');
+    } else {
+      this.renderPlayerPortal();
+      this.showScreen('screen-player-portal');
+    }
+  },
+
+  currentWorld() {
+    if (!this.activeWorldId) return null;
+    if (this.activeMode === 'master') {
+      return this.vault.masterWorlds.find(w => w.id === this.activeWorldId) || null;
+    }
+    return this.vault.playerWorlds.find(w => w.id === this.activeWorldId) || null;
+  },
+
+  /* ================= PORTABLE INVITE ENCODING / DECODING ================= */
+  encodePortableInvite(world) {
+    try {
+      const pack = {
+        id: world.id,
+        code: world.code,
+        ownerEmail: world.ownerEmail,
+        name: world.name,
+        desc: world.desc || '',
+        projectedImage: world.projectedImage || null,
+        entities: (world.entities || []).map(e => ({ ...e, photo: '' })),
+        locations: (world.locations || []).map(l => ({ ...l, photos: [] })),
+        compendium: world.compendium || {}
+      };
+      const jsonStr = JSON.stringify(pack);
+      return btoa(unescape(encodeURIComponent(jsonStr)))
+        .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    } catch (e) {
+      return '';
+    }
+  },
+
+  decodePortableInvite(token) {
+    try {
+      let b64 = String(token || '').trim().replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const jsonStr = decodeURIComponent(escape(atob(b64)));
+      const parsed = JSON.parse(jsonStr);
+      if (parsed && parsed.code && parsed.name) {
+        return parsed;
+      }
+    } catch (e) {}
+    return null;
+  },
+
+  extractInviteFromUrl() {
+    const raw = (window.location.hash || '') + '&' + (window.location.search || '');
+    const invMatch = raw.match(/invite=([A-Za-z0-9\-_]+)/);
+    if (invMatch && invMatch[1]) {
+      const decoded = this.decodePortableInvite(invMatch[1]);
+      if (decoded) {
+        return { code: decoded.code.toUpperCase(), portableWorld: decoded };
+      }
+    }
+    const worldMatch = raw.match(/world=([A-Za-z0-9\-]+)/i);
+    if (worldMatch && worldMatch[1]) {
+      return { code: worldMatch[1].trim().toUpperCase(), portableWorld: null };
+    }
+    return null;
+  },
+
+  buildPlayerInviteLink(world) {
+    const token = this.encodePortableInvite(world);
+    const href = window.location.href || '';
+    if (href.startsWith('http://') || href.startsWith('https://')) {
+      const base = href.split('#')[0].split('?')[0];
+      return `${base}?world=${world.code}#invite=${token}`;
+    }
+    return `MNT-INVITE:${world.code}:${token}`;
+  },
+
+  async resolveWorldForPlayer(rawInput) {
+    const input = String(rawInput || '').trim();
+    if (!input) return null;
+
+    let portableWorld = null;
+    let code = '';
+
+    if (input.startsWith('MNT-INVITE:')) {
+      const parts = input.split(':');
+      code = (parts[1] || '').toUpperCase();
+      portableWorld = this.decodePortableInvite(parts[2] || '');
+    } else if (input.includes('invite=')) {
+      const m = input.match(/invite=([A-Za-z0-9\-_]+)/);
+      if (m && m[1]) {
+        portableWorld = this.decodePortableInvite(m[1]);
+        code = portableWorld ? portableWorld.code.toUpperCase() : '';
+      }
+    }
+
+    if (!code) {
+      const codeMatch = input.toUpperCase().match(/MNT-[A-Z0-9]+/);
+      code = codeMatch ? codeMatch[0] : input.toUpperCase();
+    }
+
+    try {
+      const sharedRaw = localStorage.getItem('mentally_public_world_' + code);
+      if (sharedRaw) return JSON.parse(sharedRaw);
+    } catch (e) {}
+
+    const idbShared = await VaultDB.get('mentally_public_world_' + code);
+    if (idbShared) return idbShared;
+
+    const joined = this.vault.playerWorlds.find(w => w.code.toUpperCase() === code);
+    if (joined) return joined;
+
+    const owned = this.vault.masterWorlds.find(w => w.code.toUpperCase() === code);
+    if (owned) return JSON.parse(JSON.stringify(owned));
+
+    return portableWorld;
+  },
+
+  /* ================= MASTER: CAMPAIGN LIST ================= */
+  createCampaign(e) {
+    e.preventDefault();
+    const name = document.getElementById('new-world-name').value.trim();
+    const desc = document.getElementById('new-world-desc').value.trim();
+    if (!name) return;
+
+    const code = 'MNT-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+    const world = {
+      id: 'world_' + Date.now(),
+      code,
+      ownerEmail: this.user.email,
+      name,
+      desc,
+      mapImage: '',
+      projectedImage: null,
+      entities: [],
+      locations: [],
+      compendium: {},
+      playerSheets: {}
+    };
+    this.vault.masterWorlds.push(world);
+    document.getElementById('new-world-name').value = '';
+    document.getElementById('new-world-desc').value = '';
+    this.persistVault(false);
+    this.renderMasterCampaigns();
+  },
+
+  renderMasterCampaigns() {
+    const container = document.getElementById('master-campaigns-container');
+    if (!this.vault.masterWorlds.length) {
+      container.innerHTML = `
+        <div class="card-medieval" style="text-align:center; color:var(--gold-muted); padding:28px;">
+          Nenhum mundo criado nesta conta ainda. Use o formulário abaixo para forjar seu primeiro mundo.
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = this.vault.masterWorlds.map(c => `
+      <div class="campaign-item">
+        <div style="flex:1; min-width:220px;">
+          <div class="medieval-title" style="font-size:1.1rem;">${this.escapeHtml(c.name)}</div>
+          <div style="font-size:0.82rem; color:var(--gold-muted); margin-top:3px;">
+            ${this.escapeHtml(c.desc || 'Crônica sem descrição')} • ${c.locations.length} localidades • ${c.entities.length} personagens
+          </div>
+        </div>
+
+        <div class="share-box">
+          <span style="color:var(--gold-muted);">Código:</span>
+          <code style="color:var(--gold-bright); font-weight:bold;">${c.code}</code>
+          <button class="btn btn-sm btn-primary" onclick="app.openShareModal('${c.id}')">🔗 Convidar Players</button>
+        </div>
+
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary btn-sm" onclick="app.openMasterWorkspace('${c.id}')">Entrar no Mundo</button>
+          <button class="btn btn-danger btn-sm" onclick="app.deleteCampaign('${c.id}')">Excluir</button>
+        </div>
+      </div>
+    `).join('');
+  },
+
+  openShareModal(worldId) {
+    const world = this.vault.masterWorlds.find(w => w.id === worldId);
+    if (!world) return;
+    this.publishWorldToRegistry(world, true);
+
+    const inviteStr = this.buildPlayerInviteLink(world);
+    const isHttp = inviteStr.startsWith('http://') || inviteStr.startsWith('https://');
+
+    const modal = document.getElementById('app-modal-content');
+    modal.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 class="medieval-title" style="font-size:1.15rem;">Convidar Players — ${this.escapeHtml(world.name)}</h3>
+        <button class="btn btn-sm btn-danger" onclick="app.closeModal()">✕ Fechar</button>
+      </div>
+      <p style="font-size:0.85rem; color:var(--gold-muted); margin-bottom:14px; line-height:1.5;">
+        Envie o convite abaixo para seus jogadores. Ao abrirem o link ou colarem no portal do Player, entrarão <strong>direto na ficha de Player</strong> conectados em tempo real à sua mesa:
+      </p>
+
+      <div class="card-medieval" style="padding:12px; margin-bottom:12px;">
+        <label style="font-size:0.74rem; font-family:var(--font-serif); color:var(--gold-muted); display:block; margin-bottom:6px;">
+          ${isHttp ? 'LINK DIRETO PARA PLAYERS (ABRE AUTOMÁTICO)' : 'CONVITE PORTÁTIL PARA PLAYERS (FUNCIONA EM QUALQUER APARELHO)'}
+        </label>
+        <div style="display:flex; gap:8px;">
+          <input id="share-invite-field" type="text" readonly value="${this.escapeHtml(inviteStr)}" />
+          <button class="btn btn-primary btn-sm" onclick="app.copyInputById('share-invite-field', 'Convite copiado!')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="card-medieval" style="padding:12px;">
+        <label style="font-size:0.74rem; font-family:var(--font-serif); color:var(--gold-muted); display:block; margin-bottom:6px;">
+          CÓDIGO DA SALA AO VIVO
+        </label>
+        <div style="display:flex; gap:8px;">
+          <input id="share-code-field" type="text" readonly value="${world.code}" style="font-weight:bold; letter-spacing:0.12em;" />
+          <button class="btn btn-sm" onclick="app.copyInputById('share-code-field', 'Código copiado!')">Copiar Código</button>
+        </div>
+      </div>
+    `;
+    document.getElementById('app-modal').classList.remove('hidden');
+  },
+
+  copyInputById(id, msg) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.select();
+    el.setSelectionRange(0, 99999);
+    document.execCommand('copy');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(el.value).catch(() => {});
+    }
+    const ind = document.getElementById('save-indicator');
+    if (ind) ind.textContent = '✦ ' + msg;
+  },
+
+  deleteCampaign(id) {
+    const modal = document.getElementById('app-modal-content');
+    modal.innerHTML = `
+      <h3 class="medieval-title" style="font-size:1.15rem; margin-bottom:10px;">Excluir Mundo</h3>
+      <p style="font-size:0.9rem; color:var(--gold-muted); margin-bottom:18px;">Deseja realmente apagar este mundo permanentemente da sua conta?</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-sm" onclick="app.closeModal()">Cancelar</button>
+        <button class="btn btn-sm btn-danger" onclick="app.confirmDeleteCampaign('${id}')">Excluir Permanentemente</button>
+      </div>
+    `;
+    document.getElementById('app-modal').classList.remove('hidden');
+  },
+
+  confirmDeleteCampaign(id) {
+    this.vault.masterWorlds = this.vault.masterWorlds.filter(w => w.id !== id);
+    this.persistVault(false);
+    this.renderMasterCampaigns();
+    this.closeModal();
+  },
+
+  exportAccountBackup() {
+    const dataStr = JSON.stringify(this.vault, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `mentally_conta_${this.user.email}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  },
+
+  importAccountBackup(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (parsed && (Array.isArray(parsed.masterWorlds) || Array.isArray(parsed.playerWorlds))) {
+          this.vault = {
+            masterWorlds: parsed.masterWorlds || [],
+            playerWorlds: parsed.playerWorlds || []
+          };
+          await this.persistVault(false);
+          this.renderMasterCampaigns();
+          this.showMessage('Backup restaurado com sucesso na sua conta!');
+        }
+      } catch (err) {
+        this.showMessage('Arquivo de backup inválido.');
+      }
+    };
+    reader.readAsText(file);
+  },
+
+  showMessage(msg) {
+    const modal = document.getElementById('app-modal-content');
+    modal.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 class="medieval-title" style="font-size:1.1rem;">Aviso</h3>
+        <button class="btn btn-sm btn-danger" onclick="app.closeModal()">✕</button>
+      </div>
+      <p style="font-size:0.92rem; color:var(--gold-bright); white-space:pre-wrap; margin-bottom:16px;">${this.escapeHtml(msg)}</p>
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn btn-primary btn-sm" onclick="app.closeModal()">Entendido</button>
+      </div>
+    `;
+    document.getElementById('app-modal').classList.remove('hidden');
+  },
+
+  /* ================= MASTER: WORKSPACE ================= */
+  openMasterWorkspace(id) {
+    this.activeMode = 'master';
+    this.activeWorldId = id;
+    const camp = this.currentWorld();
+    if (!camp) return;
+
+    document.getElementById('ws-world-title').textContent = camp.name;
+    document.getElementById('ws-share-code').textContent = `Sala ao Vivo: ${camp.code}`;
+    this.masterZoom = 1;
+    this.connectWorldLive(camp);
+    this.publishWorldToRegistry(camp, true);
+    this.renderMasterMap();
+    this.renderMasterEntities();
+    this.renderLocations();
+    this.showScreen('screen-master-workspace');
+  },
+
+  backToMasterList() {
+    LiveSync.leaveRoom();
+    this.renderMasterCampaigns();
+    this.showScreen('screen-master-list');
+  },
+
+  toggleNavMenu(menuId, ev) {
+    ev.stopPropagation();
+    document.querySelectorAll('.nav-menu').forEach(m => {
+      if (m.id !== menuId) m.classList.add('hidden');
+    });
+    document.getElementById(menuId).classList.toggle('hidden');
+  },
+
+  openCompendium(topic) {
+    document.querySelectorAll('.nav-menu').forEach(m => m.classList.add('hidden'));
+    const camp = this.currentWorld();
+    if (!camp.compendium) camp.compendium = {};
+    if (!camp.compendium[topic]) camp.compendium[topic] = [];
+
+    const items = camp.compendium[topic];
+    const modal = document.getElementById('app-modal-content');
+    modal.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 class="medieval-title" style="font-size:1.25rem;">${this.escapeHtml(topic)}</h3>
+        <button class="btn btn-sm btn-danger" onclick="app.closeModal()">✕ Fechar</button>
+      </div>
+
+      <form onsubmit="app.addCompendiumItem(event, '${this.escapeHtml(topic)}')" style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px; background:var(--bg-input); padding:12px; border:1px solid var(--border-ornate); border-radius:6px;">
+        <input id="comp-item-title" type="text" required placeholder="Título / Nome em ${this.escapeHtml(topic)}" />
+        <textarea id="comp-item-desc" rows="3" placeholder="Regras, detalhes, bônus ou anotações..."></textarea>
+        <button type="submit" class="btn btn-primary btn-sm" style="align-self:flex-end;">+ Adicionar Registro</button>
+      </form>
+
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        ${items.length ? items.map((it, idx) => `
+          <div class="card-medieval" style="padding:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="font-family:var(--font-serif); color:var(--gold-bright);">${this.escapeHtml(it.title)}</strong>
+              <button class="btn btn-sm btn-danger" onclick="app.deleteCompendiumItem('${this.escapeHtml(topic)}', ${idx})">Excluir</button>
+            </div>
+            <p style="font-size:0.86rem; color:var(--gold-primary); margin-top:6px; white-space:pre-wrap;">${this.escapeHtml(it.desc)}</p>
+          </div>
+        `).join('') : `<div style="color:var(--gold-muted); text-align:center; padding:16px;">Nenhum registro cadastrado em ${this.escapeHtml(topic)} ainda.</div>`}
+      </div>
+    `;
+    document.getElementById('app-modal').classList.remove('hidden');
+  },
+
+  addCompendiumItem(e, topic) {
+    e.preventDefault();
+    const camp = this.currentWorld();
+    const title = document.getElementById('comp-item-title').value.trim();
+    const desc = document.getElementById('comp-item-desc').value.trim();
+    if (!title) return;
+    camp.compendium[topic].push({ title, desc });
+    this.persistVault(false);
+    this.openCompendium(topic);
+  },
+
+  deleteCompendiumItem(topic, idx) {
+    const camp = this.currentWorld();
+    camp.compendium[topic].splice(idx, 1);
+    this.persistVault(false);
+    this.openCompendium(topic);
+  },
+
+  compressImage(file, maxDim = 900) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', 0.72));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  },
+
+  async uploadWorldMap(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const camp = this.currentWorld();
+    camp.mapImage = await this.compressImage(file, 960);
+    await this.persistVault(true);
+    this.renderMasterMap();
+  },
+
+  zoomMasterMap(delta) {
+    this.masterZoom = Math.max(0.5, Math.min(2.5, this.masterZoom + delta));
+    const img = document.getElementById('master-map-img');
+    img.style.transform = `scale(${this.masterZoom})`;
+  },
+
+  renderMasterMap() {
+    const camp = this.currentWorld();
+    const img = document.getElementById('master-map-img');
+    const empty = document.getElementById('master-map-empty');
+    const eye = document.getElementById('master-map-eye');
+
+    if (camp.mapImage) {
+      img.src = camp.mapImage;
+      img.style.transform = `scale(${this.masterZoom})`;
+      img.classList.remove('hidden');
+      empty.classList.add('hidden');
+      eye.classList.remove('hidden');
+      const isProjected = camp.projectedImage && camp.projectedImage.src === camp.mapImage;
+      eye.classList.toggle('active', !!isProjected);
+      eye.textContent = isProjected ? '👁️ Visível aos Players' : '👁️ Mostrar';
+    } else {
+      img.classList.add('hidden');
+      empty.classList.remove('hidden');
+      eye.classList.add('hidden');
+    }
+  },
+
+  toggleProjectImage(src, title) {
+    const camp = this.currentWorld();
+    if (!camp || !src) return;
+    if (camp.projectedImage && camp.projectedImage.src === src) {
+      camp.projectedImage = null;
+    } else {
+      camp.projectedImage = { src, title };
+    }
+    this.persistVault(true);
+    this.renderMasterMap();
+    if (this.currentOpenLocationId) {
+      this.openLocationDetail(this.currentOpenLocationId);
+    }
+  },
+
+  /* Players Conectados & NPCs */
+  renderMasterEntities() {
+    const camp = this.currentWorld();
+    const container = document.getElementById('master-entities-list');
+    if (!camp.entities.length) {
+      container.innerHTML = `<div style="color:var(--gold-muted); font-size:0.84rem; grid-column:1/-1;">Nenhum player conectado ou NPC adicionado ainda.</div>`;
+      return;
+    }
+
+    container.innerHTML = camp.entities.map((ent, idx) => `
+      <div class="entity-card">
+        <img class="entity-avatar" src="${ent.photo || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%2316120d'/%3E%3Ccircle cx='40' cy='28' r='14' fill='%239c8a66'/%3E%3Cpath d='M16 72 C16 52, 64 52, 64 72' fill='%239c8a66'/%3E%3C/svg%3E"}" alt="${this.escapeHtml(ent.name)}" />
+        <div style="flex:1; min-width:0; font-size:0.78rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
+            <strong style="font-family:var(--font-serif); color:var(--gold-bright); font-size:0.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              ${this.escapeHtml(ent.name)}
+            </strong>
+            <button class="btn btn-sm btn-danger" style="padding:2px 6px;" onclick="app.deleteEntity(${idx})">✕</button>
+          </div>
+          <div style="color:var(--gold-muted); font-size:0.72rem; margin-bottom:6px;">
+            ${this.escapeHtml(ent.type || 'Player')} ${ent.class ? '• ' + this.escapeHtml(ent.class) : ''}
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px;">
+            <div>❤️ PV: <input type="number" value="${ent.hp ?? 20}" style="width:46px; padding:2px 4px; font-size:0.76rem;" onchange="app.updateEntityStat(${idx}, 'hp', this.value)" />/${ent.hpMax ?? 20}</div>
+            <div>🧠 San: <input type="number" value="${ent.san ?? 15}" style="width:46px; padding:2px 4px; font-size:0.76rem;" onchange="app.updateEntityStat(${idx}, 'san', this.value)" />/${ent.sanMax ?? 15}</div>
+            <div>⚡ PE: <input type="number" value="${ent.pe ?? 10}" style="width:46px; padding:2px 4px; font-size:0.76rem;" onchange="app.updateEntityStat(${idx}, 'pe', this.value)" />/${ent.peMax ?? 10}</div>
+            <div>🎒 Carga: <strong>${ent.cargaText || '10/10'}</strong></div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  },
+
+  updateEntityStat(idx, field, val) {
+    const camp = this.currentWorld();
+    camp.entities[idx][field] = Number(val);
+    this.persistVault(true);
+  },
+
+  deleteEntity(idx) {
+    const camp = this.currentWorld();
+    camp.entities.splice(idx, 1);
+    this.persistVault(true);
+    this.renderMasterEntities();
+  },
+
+  openAddEntityModal() {
+    this.tempEntityPhoto = '';
+    const modal = document.getElementById('app-modal-content');
+    modal.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 class="medieval-title" style="font-size:1.15rem;">Adicionar NPC ou Personagem</h3>
+        <button class="btn btn-sm btn-danger" onclick="app.closeModal()">✕</button>
+      </div>
+      <form onsubmit="app.saveNewEntity(event)" style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; gap:10px;">
+          <select id="ent-type" style="width:130px;">
+            <option value="NPC">NPC</option>
+            <option value="Aliado">Aliado</option>
+            <option value="Ameaça">Ameaça</option>
+          </select>
+          <input id="ent-name" type="text" required placeholder="Nome do NPC" style="flex:1;" />
+        </div>
+        <label class="btn btn-sm" style="cursor:pointer; align-self:flex-start;">
+          📷 Foto do NPC
+          <input type="file" accept="image/*" class="hidden" onchange="app.handleEntityPhoto(event)" />
+        </label>
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
+          <div><label style="font-size:0.74rem;">Vida (PV)</label><input id="ent-hp" type="number" value="20" /></div>
+          <div><label style="font-size:0.74rem;">Sanidade</label><input id="ent-san" type="number" value="15" /></div>
+          <div><label style="font-size:0.74rem;">Esforço (PE)</label><input id="ent-pe" type="number" value="10" /></div>
+        </div>
+        <input id="ent-carga" type="text" placeholder="Carga / Notas rápidas" value="10/10" />
+        <button type="submit" class="btn btn-primary">Salvar e Mostrar na Mesa</button>
+      </form>
+    `;
+    document.getElementById('app-modal').classList.remove('hidden');
+  },
+
+  async handleEntityPhoto(e) {
+    const f = e.target.files[0];
+    if (f) this.tempEntityPhoto = await this.compressImage(f, 240);
+  },
+
+  saveNewEntity(e) {
+    e.preventDefault();
+    const camp = this.currentWorld();
+    const hp = Number(document.getElementById('ent-hp').value) || 20;
+    const san = Number(document.getElementById('ent-san').value) || 15;
+    const pe = Number(document.getElementById('ent-pe').value) || 10;
+    camp.entities.push({
+      id: 'ent_' + Date.now(),
+      type: document.getElementById('ent-type').value,
+      name: document.getElementById('ent-name').value.trim(),
+      photo: this.tempEntityPhoto || '',
+      hp, hpMax: hp,
+      san, sanMax: san,
+      pe, peMax: pe,
+      cargaText: document.getElementById('ent-carga').value.trim() || '10/10'
+    });
+    this.persistVault(true);
+    this.renderMasterEntities();
+    this.closeModal();
+  },
+
+  /* Infinite Scrollable Locations List */
+  currentOpenLocationId: null,
+
+  addLocationPrompt() {
+    const modal = document.getElementById('app-modal-content');
+    modal.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 class="medieval-title" style="font-size:1.15rem;">Nova Localidade</h3>
+        <button class="btn btn-sm btn-danger" onclick="app.closeModal()">✕</button>
+      </div>
+      <form onsubmit="app.saveNewLocation(event)" style="display:flex; flex-direction:column; gap:10px;">
+        <input id="new-loc-name-input" type="text" required placeholder="Nome da localidade (ex: Fortaleza de Pedra)" />
+        <button type="submit" class="btn btn-primary">Criar Localidade</button>
+      </form>
+    `;
+    document.getElementById('app-modal').classList.remove('hidden');
+  },
+
+  saveNewLocation(e) {
+    e.preventDefault();
+    const name = document.getElementById('new-loc-name-input').value.trim();
+    if (!name) return;
+    const camp = this.currentWorld();
+    camp.locations.push({
+      id: 'loc_' + Date.now(),
+      name,
+      structures: [],
+      places: [],
+      npcs: [],
+      script: [],
+      photos: []
+    });
+    this.persistVault(false);
+    this.renderLocations();
+    this.closeModal();
+  },
+
+  renderLocations() {
+    const camp = this.currentWorld();
+    const query = (document.getElementById('location-search-input').value || '').toLowerCase().trim();
+    const container = document.getElementById('locations-list-container');
+    const filtered = camp.locations.filter(l => l.name.toLowerCase().includes(query));
+
+    if (!filtered.length) {
+      container.innerHTML = `<div style="color:var(--gold-muted); font-size:0.84rem; text-align:center; padding:20px;">Nenhuma localidade encontrada.</div>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(loc => `
+      <div class="loc-card" onclick="app.openLocationDetail('${loc.id}')">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-family:var(--font-serif); color:var(--gold-bright);">${this.escapeHtml(loc.name)}</strong>
+          <span style="font-size:0.74rem; color:var(--gold-muted);">Abrir →</span>
+        </div>
+        <div style="font-size:0.74rem; color:var(--gold-muted); margin-top:4px;">
+          ${loc.structures.length} estruturas • ${loc.places.length} locais • ${loc.npcs.length} NPCs • ${(loc.photos || []).length} fotos
+        </div>
+      </div>
+    `).join('');
+  },
+
+  openLocationDetail(locId) {
+    this.currentOpenLocationId = locId;
+    const camp = this.currentWorld();
+    const loc = camp.locations.find(l => l.id === locId);
+    if (!loc) return;
+    if (!loc.photos) loc.photos = [];
+
+    const renderSubList = (key, label) => `
+      <div class="card-medieval" style="padding:12px; margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong class="medieval-title" style="font-size:0.86rem;">${label}</strong>
+          <button class="btn btn-sm btn-primary" onclick="app.addLocationEntry('${loc.id}', '${key}', '${label}')">+ Adicionar</button>
+        </div>
+        ${(loc[key] || []).length ? loc[key].map((item, idx) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px; background:var(--bg-input); border:1px solid var(--border-ornate); border-radius:4px; margin-bottom:6px; cursor:pointer;"
+               onclick="app.openFocusView('${loc.id}', '${key}', ${idx})">
+            <span style="font-size:0.86rem; color:var(--gold-bright);">${this.escapeHtml(item.title)}</span>
+            <button class="btn btn-sm btn-danger" style="padding:2px 6px;" onclick="event.stopPropagation(); app.deleteLocationEntry('${loc.id}', '${key}', ${idx})">✕</button>
+          </div>
+        `).join('') : `<div style="font-size:0.78rem; color:var(--gold-muted);">Clique em "+ Adicionar" para preencher.</div>`}
+      </div>
+    `;
+
+    const modal = document.getElementById('app-modal-content');
+    modal.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
+        <h3 class="medieval-title" style="font-size:1.3rem;">${this.escapeHtml(loc.name)}</h3>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm btn-danger" onclick="app.deleteLocation('${loc.id}')">Excluir Local</button>
+          <button class="btn btn-sm" onclick="app.currentOpenLocationId=null; app.closeModal()">✕ Fechar</button>
+        </div>
+      </div>
+
+      <!-- Multi-Photo Gallery with Eye Button -->
+      <div class="card-medieval" style="padding:12px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong class="medieval-title" style="font-size:0.86rem;">Galeria de Fotos da Localidade</strong>
+          <label class="btn btn-sm btn-primary" style="cursor:pointer;">
+            + Carregar Fotos
+            <input type="file" accept="image/*" multiple class="hidden" onchange="app.uploadLocationPhotos(event, '${loc.id}')" />
+          </label>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:8px;">
+          ${loc.photos.map((photoSrc, pIdx) => {
+            const isProj = camp.projectedImage && camp.projectedImage.src === photoSrc;
+            return `
+              <div class="photo-thumb-wrap">
+                <button class="eye-btn ${isProj ? 'active' : ''}" style="padding:4px 7px; font-size:0.75rem;"
+                        onclick="event.stopPropagation(); app.toggleProjectImage('${photoSrc}', '${this.escapeHtml(loc.name)}')">
+                  👁️
+                </button>
+                <img src="${photoSrc}" onclick="app.openFocusImage('${photoSrc}', '${this.escapeHtml(loc.name)}')" alt="Foto" />
+                <button class="btn btn-sm btn-danger" style="position:absolute; bottom:4px; left:4px; padding:2px 6px; font-size:0.68rem;"
+                        onclick="event.stopPropagation(); app.deleteLocationPhoto('${loc.id}', ${pIdx})">✕</button>
+              </div>
+            `;
+          }).join('') || `<div style="font-size:0.78rem; color:var(--gold-muted); grid-column:1/-1;">Nenhuma foto carregada nesta localidade.</div>`}
+        </div>
+      </div>
+
+      ${renderSubList('structures', 'Estruturas')}
+      ${renderSubList('places', 'Locais')}
+      ${renderSubList('npcs', 'NPCs')}
+      ${renderSubList('script', 'Roteiro')}
+    `;
+    document.getElementById('app-modal').classList.remove('hidden');
+  },
+
+  async uploadLocationPhotos(e, locId) {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    const camp = this.currentWorld();
+    const loc = camp.locations.find(l => l.id === locId);
+    for (const f of files) {
+      const compressed = await this.compressImage(f, 860);
+      loc.photos.push(compressed);
+    }
+    await this.persistVault(false);
+    this.openLocationDetail(locId);
+    this.renderLocations();
+  },
+
+  deleteLocationPhoto(locId, pIdx) {
+    const camp = this.currentWorld();
+    const loc = camp.locations.find(l => l.id === locId);
+    loc.photos.splice(pIdx, 1);
+    this.persistVault(false);
+    this.openLocationDetail(locId);
+    this.renderLocations();
+  },
+
+  addLocationEntry(locId, key, label) {
+    const modal = document.getElementById('app-modal-content');
+    modal.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 class="medieval-title" style="font-size:1.15rem;">Adicionar em ${this.escapeHtml(label)}</h3>
+        <button class="btn btn-sm" onclick="app.openLocationDetail('${locId}')">← Voltar</button>
+      </div>
+      <form onsubmit="app.saveLocationEntry(event, '${locId}', '${key}')" style="display:flex; flex-direction:column; gap:10px;">
+        <input id="loc-entry-title" type="text" required placeholder="Título..." />
+        <textarea id="loc-entry-text" rows="5" placeholder="Descrição detalhada, roteiro ou notas..."></textarea>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+      </form>
+    `;
+  },
+
+  saveLocationEntry(e, locId, key) {
+    e.preventDefault();
+    const title = document.getElementById('loc-entry-title').value.trim();
+    const text = document.getElementById('loc-entry-text').value.trim();
+    if (!title) return;
+    const camp = this.currentWorld();
+    const loc = camp.locations.find(l => l.id === locId);
+    loc[key].push({ title, text });
+    this.persistVault(false);
+    this.openLocationDetail(locId);
+    this.renderLocations();
+  },
+
+  deleteLocationEntry(locId, key, idx) {
+    const camp = this.currentWorld();
+    const loc = camp.locations.find(l => l.id === locId);
+    loc[key].splice(idx, 1);
+    this.persistVault(false);
+    this.openLocationDetail(locId);
+    this.renderLocations();
+  },
+
+  deleteLocation(locId) {
+    const camp = this.currentWorld();
+    camp.locations = camp.locations.filter(l => l.id !== locId);
+    this.persistVault(false);
+    this.currentOpenLocationId = null;
+    this.closeModal();
+    this.renderLocations();
+  },
+
+  openFocusView(locId, key, idx) {
+    const camp = this.currentWorld();
+    const loc = camp.locations.find(l => l.id === locId);
+    const item = loc && loc[key] ? loc[key][idx] : null;
+    if (!item) return;
+
+    const modal = document.getElementById('app-modal-content');
+    modal.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h2 class="medieval-title" style="font-size:1.45rem;">${this.escapeHtml(item.title)}</h2>
+        <button class="btn btn-sm" onclick="app.openLocationDetail('${locId}')">← Voltar ao Local</button>
+      </div>
+      <div style="font-size:1.05rem; line-height:1.7; color:var(--gold-bright); white-space:pre-wrap; padding:16px; background:var(--bg-input); border:1px solid var(--border-ornate); border-radius:6px; min-height:220px;">
+        ${this.escapeHtml(item.text || 'Sem descrição adicional.')}
+      </div>
+    `;
+  },
+
+  openFocusImage(src, title) {
+    const camp = this.currentWorld();
+    const isProj = camp.projectedImage && camp.projectedImage.src === src;
+    const modal = document.getElementById('app-modal-content');
+    modal.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 class="medieval-title" style="font-size:1.15rem;">${title}</h3>
+        <div style="display:flex; gap:8px;">
+          <button class="eye-btn ${isProj ? 'active' : ''}" style="position:static;"
+                  onclick="app.toggleProjectImage('${src}', '${title}'); app.openFocusImage('${src}', '${title}')">
+            ${isProj ? '👁️ Visível aos Players' : '👁️ Mostrar aos Players'}
+          </button>
+          <button class="btn btn-sm" onclick="app.openLocationDetail('${this.currentOpenLocationId}')">← Voltar</button>
+        </div>
+      </div>
+      <img src="${src}" style="width:100%; max-height:72vh; object-fit:contain; border-radius:6px; background:#080604;" />
+    `;
+  },
+
+  closeModal() {
+    document.getElementById('app-modal').classList.add('hidden');
+  },
+
+  /* ================= DIRECT PLAYER INVITE & PORTAL (ISOLATED FROM MASTER) ================= */
+  async enterDirectPlayerInvite(inv) {
+    let world = await this.resolveWorldForPlayer(inv.code);
+    if (!world && inv.portableWorld) {
+      world = inv.portableWorld;
+    }
+    if (!world) {
+      this.activeMode = 'player';
+      this.renderPlayerPortal();
+      this.showScreen('screen-player-portal');
+      document.getElementById('player-join-input').value = inv.code || '';
+      this.showMessage('Não foi possível abrir o convite automaticamente. Cole o código completo enviado pelo Mestre abaixo.');
+      return;
+    }
+
+    await this.attachWorldToPlayerVault(world);
+    this.openPlayerWorldDirectly(world.id);
+  },
+
+  async attachWorldToPlayerVault(world) {
+    const idx = this.vault.playerWorlds.findIndex(w => w.code.toUpperCase() === world.code.toUpperCase());
+    if (idx === -1) {
+      this.vault.playerWorlds.push(world);
+    } else {
+      const existingSheet = this.vault.playerWorlds[idx].playerSheets?.[this.user.email];
+      this.vault.playerWorlds[idx] = world;
+      if (existingSheet) {
+        if (!this.vault.playerWorlds[idx].playerSheets) this.vault.playerWorlds[idx].playerSheets = {};
+        this.vault.playerWorlds[idx].playerSheets[this.user.email] = existingSheet;
+      }
+    }
+    await this.persistVault(false);
+  },
+
+  async joinCampaignByInput(e) {
+    e.preventDefault();
+    const raw = document.getElementById('player-join-input').value;
+    const world = await this.resolveWorldForPlayer(raw);
+    if (!world) {
+      this.showMessage('Convite ou código inválido.\nPeça ao Mestre para clicar em "Convidar Players" e enviar o Link ou Convite Portátil.');
+      return;
+    }
+    await this.attachWorldToPlayerVault(world);
+    document.getElementById('player-join-input').value = '';
+    this.openPlayerWorldDirectly(world.id);
+  },
+
+  renderPlayerPortal() {
+    this.activeMode = 'player';
+    const container = document.getElementById('player-saved-campaigns');
+    const list = this.vault.playerWorlds;
+    if (!list.length) {
+      container.innerHTML = `<div class="card-medieval" style="color:var(--gold-muted); text-align:center;">Você ainda não entrou em nenhuma mesa como Player. Cole o convite do Mestre acima.</div>`;
+      return;
+    }
+    container.innerHTML = list.map(w => `
+      <div class="campaign-item">
+        <div>
+          <div class="medieval-title" style="font-size:1.05rem;">${this.escapeHtml(w.name)}</div>
+          <div style="font-size:0.78rem; color:var(--gold-muted);">Código: ${w.code}</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="app.openPlayerWorldDirectly('${w.id}')">Abrir Ficha</button>
+      </div>
+    `).join('');
+  },
+
+  openPlayerWorldDirectly(worldId) {
+    this.activeMode = 'player';
+    this.activeWorldId = worldId;
+    const world = this.currentWorld();
+    if (!world) return;
+
+    this.connectWorldLive(world);
+    const sheet = this.getPlayerSheet(world);
+    if (!sheet) {
+      this.openPlayerSetup(null);
+    } else {
+      this.renderPlayerWorkspace();
+      this.showScreen('screen-player-workspace');
+    }
+  },
+
+  getPlayerSheet(world) {
+    if (!world.playerSheets) world.playerSheets = {};
+    return world.playerSheets[this.user.email] || null;
+  },
+
+  openPlayerSetup(existing) {
+    const world = this.currentWorld();
+    document.getElementById('setup-world-label').textContent = world ? world.name : 'Mesa';
+    this.setupPhotoData = existing ? existing.photo : '';
+    document.getElementById('setup-char-preview').src = this.setupPhotoData || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2316120d'/%3E%3Ccircle cx='50' cy='36' r='18' fill='%239c8a66'/%3E%3Cpath d='M20 88 C20 66, 80 66, 80 88' fill='%239c8a66'/%3E%3C/svg%3E";
+    document.getElementById('setup-char-name').value = existing ? existing.name : '';
+    document.getElementById('setup-char-race').value = existing ? existing.race : '';
+    document.getElementById('setup-char-origin').value = existing ? existing.origin : '';
+    document.getElementById('setup-char-class').value = existing ? existing.charClass : '';
+    this.showScreen('screen-player-setup');
+  },
+
+  editCurrentPlayer() {
+    const world = this.currentWorld();
+    this.openPlayerSetup(this.getPlayerSheet(world));
+  },
+
+  async handleSetupPhoto(e) {
+    const f = e.target.files[0];
+    if (!f) return;
+    this.setupPhotoData = await this.compressImage(f, 240);
+    document.getElementById('setup-char-preview').src = this.setupPhotoData;
+  },
+
+  savePlayerProfile(e) {
+    e.preventDefault();
+    const world = this.currentWorld();
+    if (!world.playerSheets) world.playerSheets = {};
+    const prev = world.playerSheets[this.user.email] || {};
+
+    const sheet = {
+      ownerEmail: this.user.email,
+      photo: this.setupPhotoData || prev.photo || '',
+      name: document.getElementById('setup-char-name').value.trim(),
+      race: document.getElementById('setup-char-race').value.trim(),
+      origin: document.getElementById('setup-char-origin').value.trim(),
+      charClass: document.getElementById('setup-char-class').value.trim(),
+      hp: prev.hp ?? 20,
+      hpMax: prev.hpMax ?? 20,
+      san: prev.san ?? 15,
+      sanMax: prev.sanMax ?? 15,
+      pe: prev.pe ?? 10,
+      peMax: prev.peMax ?? 10,
+      peLimit: prev.peLimit ?? 1,
+      level: prev.level ?? 0,
+      attributes: prev.attributes || { fisico: 0, mente: 0, emocao: 0 },
+      skills: prev.skills || [],
+      notes: prev.notes || '',
+      abilities: prev.abilities || [],
+      equipment: prev.equipment || [],
+      baseCarga: prev.baseCarga ?? 10,
+      basePeso: prev.basePeso ?? 20
+    };
+
+    world.playerSheets[this.user.email] = sheet;
+    this.syncPlayerToWorldEntities(world, sheet);
+    this.persistVault(true);
+    this.renderPlayerWorkspace();
+    this.showScreen('screen-player-workspace');
+  },
+
+  syncPlayerToWorldEntities(world, sheet) {
+    if (!world.entities) world.entities = [];
+    const { cargaText } = this.computeCapacityTotals(sheet);
+    const idx = world.entities.findIndex(e => e.ownerEmail === sheet.ownerEmail);
+    const entry = {
+      id: 'pl_' + sheet.ownerEmail,
+      ownerEmail: sheet.ownerEmail,
+      type: 'Player',
+      name: sheet.name,
+      class: sheet.charClass,
+      photo: sheet.photo,
+      hp: sheet.hp,
+      hpMax: sheet.hpMax,
+      san: sheet.san,
+      sanMax: sheet.sanMax,
+      pe: sheet.pe,
+      peMax: sheet.peMax,
+      cargaText
+    };
+    if (idx === -1) world.entities.push(entry);
+    else world.entities[idx] = entry;
+  },
+
+  backToPlayerPortal() {
+    LiveSync.leaveRoom();
+    document.getElementById('floating-projection').classList.add('hidden');
+    this.renderPlayerPortal();
+    this.showScreen('screen-player-portal');
+  },
+
+  renderPlayerWorkspace() {
+    const world = this.currentWorld();
+    const sheet = this.getPlayerSheet(world);
+    if (!world || !sheet) return;
+
+    document.getElementById('pl-photo').src = sheet.photo || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2316120d'/%3E%3Ccircle cx='50' cy='36' r='18' fill='%239c8a66'/%3E%3Cpath d='M20 88 C20 66, 80 66, 80 88' fill='%239c8a66'/%3E%3C/svg%3E";
+    document.getElementById('pl-name').textContent = sheet.name;
+    document.getElementById('pl-world-badge').textContent = world.name;
+    document.getElementById('pl-race-badge').textContent = `Raça: ${sheet.race}`;
+    document.getElementById('pl-origin-badge').textContent = `Origem: ${sheet.origin}`;
+    document.getElementById('pl-class-badge').textContent = `Classe: ${sheet.charClass}`;
+
+    document.getElementById('pl-hp-cur').value = sheet.hp;
+    document.getElementById('pl-hp-max').value = sheet.hpMax;
+    document.getElementById('pl-san-cur').value = sheet.san;
+    document.getElementById('pl-san-max').value = sheet.sanMax;
+    document.getElementById('pl-pe-cur').value = sheet.pe;
+    document.getElementById('pl-pe-max').value = sheet.peMax;
+    document.getElementById('pl-pe-limit').value = sheet.peLimit;
+
+    document.getElementById('pl-map-title').textContent = `Mapa do Mundo: ${world.name}`;
+    const mapImg = document.getElementById('pl-map-img');
+    const mapEmpty = document.getElementById('pl-map-empty');
+    if (world.mapImage) {
+      mapImg.src = world.mapImage;
+      mapImg.style.transform = `scale(${this.playerZoom})`;
+      mapImg.classList.remove('hidden');
+      mapEmpty.classList.add('hidden');
+    } else {
+      mapImg.classList.add('hidden');
+      mapEmpty.classList.remove('hidden');
+    }
+
+    document.getElementById('pl-level-input').value = sheet.level ?? 0;
+    this.renderPlayerAttributes(sheet);
+    this.renderPlayerSkills(sheet);
+    document.getElementById('pl-notes-area').value = sheet.notes || '';
+    this.renderPlayerAbilities(sheet);
+    this.renderPlayerEquipment(sheet);
+    this.renderPlayerTableEntities(world);
+
+    // Floating Eye Projection from Master
+    const projBox = document.getElementById('floating-projection');
+    if (world.projectedImage && world.projectedImage.src) {
+      if (this.dismissedProjectionSrc !== world.projectedImage.src) {
+        document.getElementById('proj-title').textContent = `👁️ ${world.projectedImage.title || 'Visão do Mestre'}`;
+        document.getElementById('proj-img').src = world.projectedImage.src;
+        projBox.classList.remove('hidden');
+      }
+    } else {
+      this.dismissedProjectionSrc = '';
+      projBox.classList.add('hidden');
+    }
+  },
+
+  renderPlayerTableEntities(world) {
+    const container = document.getElementById('player-table-entities');
+    const list = world.entities || [];
+    if (!list.length) {
+      container.innerHTML = `<div style="color:var(--gold-muted); font-size:0.84rem; grid-column:1/-1;">Nenhum outro personagem ou NPC na cena no momento.</div>`;
+      return;
+    }
+    container.innerHTML = list.map(ent => `
+      <div class="entity-card">
+        <img class="entity-avatar" src="${ent.photo || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%2316120d'/%3E%3Ccircle cx='40' cy='28' r='14' fill='%239c8a66'/%3E%3Cpath d='M16 72 C16 52, 64 52, 64 72' fill='%239c8a66'/%3E%3C/svg%3E"}" alt="${this.escapeHtml(ent.name)}" />
+        <div style="flex:1; min-width:0; font-size:0.78rem;">
+          <strong style="font-family:var(--font-serif); color:var(--gold-bright); font-size:0.88rem; display:block;">
+            ${this.escapeHtml(ent.name)}
+          </strong>
+          <div style="color:var(--gold-muted); font-size:0.72rem; margin-bottom:4px;">
+            ${this.escapeHtml(ent.type || 'Personagem')} ${ent.class ? '• ' + this.escapeHtml(ent.class) : ''}
+          </div>
+          <div style="color:var(--gold-primary);">
+            ❤️ ${ent.hp ?? 20}/${ent.hpMax ?? 20} • 🧠 ${ent.san ?? 15}/${ent.sanMax ?? 15} • ⚡ ${ent.pe ?? 10}/${ent.peMax ?? 10}
+          </div>
+        </div>
+      </div>
+    `).join('');
+  },
+
+  updatePlayerVital(field, val) {
+    const world = this.currentWorld();
+    const sheet = this.getPlayerSheet(world);
+    sheet[field] = Number(val);
+    this.syncPlayerToWorldEntities(world, sheet);
+    this.persistVault(true);
+  },
+
+  /* Carousel Tab Navigation */
+  setPlayerTab(index) {
+    this.playerTabIndex = index;
+    [0, 1, 2].forEach(i => {
+      document.getElementById('player-tab-' + i).classList.toggle('hidden', i !== index);
+      document.getElementById('ptab-btn-' + i).classList.toggle('active', i === index);
+    });
+  },
+
+  cyclePlayerTab(delta) {
+    const next = (this.playerTabIndex + delta + 3) % 3;
+    this.setPlayerTab(next);
+  },
+
+  togglePlayerMap() {
+    this.playerMapMinimized = !this.playerMapMinimized;
+    const box = document.getElementById('pl-map-container');
+    const btn = document.getElementById('pl-map-toggle-btn');
+    if (this.playerMapMinimized) {
+      box.style.minHeight = '76px';
+      box.style.maxHeight = '76px';
+      btn.textContent = 'Expandir Mapa';
+    } else {
+      box.style.minHeight = '320px';
+      box.style.maxHeight = '380px';
+      btn.textContent = 'Diminuir Mapa';
+    }
+  },
+
+  zoomPlayerMap(delta) {
+    this.playerZoom = Math.max(0.5, Math.min(2.5, this.playerZoom + delta));
+    document.getElementById('pl-map-img').style.transform = `scale(${this.playerZoom})`;
+  },
+
+  /* Level & Attributes (Clamped 0..5 with Dice Rules) */
+  stepPlayerLevel(delta) {
+    const world = this.currentWorld();
+    const sheet = this.getPlayerSheet(world);
+    sheet.level = Math.max(0, (Number(sheet.level) || 0) + delta);
+    document.getElementById('pl-level-input').value = sheet.level;
+    this.persistVault(false);
+  },
+
+  setPlayerLevel(val) {
+    const world = this.currentWorld();
+    const sheet = this.getPlayerSheet(world);
+    sheet.level = Math.max(0, Number(val) || 0);
+    document.getElementById('pl-level-input').value = sheet.level;
+    this.persistVault(false);
+  },
+
+  getAttributeDiceText(points) {
+    const map = {
+      0: 'A critério do mestre',
+      1: '2d8 (Max: 16)',
+      2: '2d10 (Max: 20)',
+      3: '2d12 (Max: 22)',
+      4: '2d20 (Max: 40)',
+      5: '3d20 (Max: 60)'
+    };
+    return map[points] || map[0];
+  },
+
+  renderPlayerAttributes(sheet) {
+    const defs = [
+      { key: 'fisico', label: 'Físico' },
+      { key: 'mente', label: 'Mente' },
+      { key: 'emocao', label: 'Emoção' }
+    ];
+    const container = document.getElementById('pl-attributes-container');
+    container.innerHTML = defs.map(d => {
+      const val = Math.max(0, Math.min(5, Number(sheet.attributes[d.key]) || 0));
+      sheet.attributes[d.key] = val;
+      return `
+        <div class="attr-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <strong class="medieval-title" style="font-size:0.96rem;">${d.label}</strong>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="btn btn-sm" onclick="app.stepAttribute('${d.key}', -1)">-</button>
+              <input type="number" min="0" max="5" value="${val}" style="width:54px; text-align:center; font-weight:bold;"
+                     onchange="app.setAttribute('${d.key}', this.value)" />
+              <button class="btn btn-sm" onclick="app.stepAttribute('${d.key}', 1)">+</button>
+            </div>
+          </div>
+          <div class="attr-dice-hint">${this.getAttributeDiceText(val)}</div>
+        </div>
+      `;
+    }).join('');
+  },
+
+  stepAttribute(key, delta) {
+    const world = this.currentWorld();
+    const sheet = this.getPlayerSheet(world);
+    const cur = Number(sheet.attributes[key]) || 0;
+    sheet.attributes[key] = Math.max(0, Math.min(5, cur + delta));
+    this.persistVault(false);
+    this.renderPlayerAttributes(sheet);
+  },
+
+  setAttribute(key, rawVal) {
+    const world = this.currentWorld();
+    const sheet = this.getPlayerSheet(world);
+    sheet.attributes[key] = Math.max(0, Math.min(5, Number(rawVal) || 0));
+    this.persistVault(false);
+    this.renderPlayerAttributes(sheet);
+  },
+
+  /* Alphabetical Skills */
+  addPlayerSkill(e) {
+    e.preventDefault();
+    const world = this.currentWorld();
+    const sheet = this.getPlayerSheet(world);
+    const name = document.getElementById('new-skill-name').value.trim();
+    const val = document.getElementById('new-skill-val').value.trim() || '+0';
+    if (!name) return;
+
+    sheet.skills.push({ name, val });
+    sheet.skills.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR', { sensitivity: 'base' }));
+    document.getElementById('new-skill-name').value = '';
+    document.getElementById('new-skill-val').value = '';
+    this.persistVault(false);
+    this.renderPlayerSkills(sheet);
+  },
+
+  renderPlayerSkills(sheet) {
+    const list = document.getElementById('pl-skills-list');
+    sheet.skills.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR', { sensitivity: 'base' }));
+    if (!sheet.skills.length) {
+      list.innerHTML = `<div style="color:var(--gold-muted); font-size:0.82rem; padding:12px; text-align:center;">Nenhuma perícia adicionada ainda.</div>`;
+      return;
+    }
+    list.innerHTML = sheet.skills.map((sk, idx) => `
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; background:var(--bg-input); border:1px solid var(--border-ornate); border-radius:4px; margin-bottom:6px;">
+        <span style="font-size:0.88rem; color:var(--gold-bright);">${this.escapeHtml(sk.name)}</span>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <input type="text" value="${this.escapeHtml(sk.val)}" style="width:58px; text-align:center; padding:3px 5px; font-size:0.82rem;"
+                 onchange="app.updateSkillVal(${idx}, this.value)" />
+          <button class="btn btn-sm btn-danger" style="padding:2px 6px;" onclick="app.deletePlayerSkill(${idx})">✕</button>
+        </div>
+      </div>
+    `).join('');
+  },
+
+  updateSkillVal(idx, val) {
+    const world = this.currentWorld();
+    const sheet = this.getPlayerSheet(world);
+    sheet.skills[idx].val = val;
+    this.persistVault(false);
+  },
+
+  deletePlayerSkill(idx) {
+    const world = this.currentWorld();
+    const sheet = this.getPlayerSheet(world);
+    sheet.skills.splice(idx, 1);
+    this.persistVault(false);
+    this.renderPlayerSkills(sheet);
+  },
+
+  updatePlayerNotes(text) {
+    const world = this.currentWorld();
+    const sheet = this.getPlayerSheet(world);
+    sheet.notes = text;
+    this.persistVault(false);
+  },
+
+  /* Habilidades */
+  addPlayerAbility(e) {
+    e.preventDefault();
+    const world = this.currentWorld();
+    const sheet = this.getPlayerSheet(world);
+    const name = document.getElementById('ab-name').value.trim();
+    const cost = document.getElementById('ab-cost').value.trim();
+    const desc = document.getElementById('ab-desc').value.trim();
+    if (!name) return;
+
+    sheet.abilities.push({ name, cost, desc });
+    document.getElementById('ab-name').value = '';
+    document.getElementById('ab-cost').value = '';
+    document.getElementById('ab-desc').value = '';
+    this.persistVault(false);
+    this.renderPlayerAbilities(sheet);
+  },
+
+  renderPlayerAbilities(sheet) {
+    const container = document.getElementById('pl-abilities-list');
+    if (!sheet.abilities.length) {
+      container.innerHTML = `<div style="color:var(--gold-muted); text-align:center; padding:14px;">Nenhuma habilidade cadastrada ainda.</div>`;
+      return;
+    }
+    container.innerHTML = sheet.abilities.map((ab, idx) => `
+      <div class="card-medieval" style="padding:12px; margin-bottom:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <strong class="medieval-title" style="font-size:0.94rem;">${this.escapeHtml(ab.name)}</strong>
+            ${ab.cost ? `<span class="badge-pill" style="margin-left:8px; padding:2px 8px; font-size:0.7rem;">${this.escapeHtml(ab.cost)}</span>` : ''}
+          </div>
+          <button class="btn btn-sm btn-danger" onclick="app.deletePlayerAbility(${idx})">✕</button>
+        </div>
+        ${ab.desc ? `<p style="font-size:0.84rem; color:var(--gold-primary); margin-top:6px; white-space:pre-wrap;">${this.escapeHtml(ab.desc)}</p>` : ''}
+      </div>
+    `).join('');
+  },
+
+  deletePlayerAbility(idx) {
+    const world = this.currentWorld();
+    const sheet = this.getPlayerSheet(world);
+    sheet.abilities.splice(idx, 1);
+    this.persistVault(false);
+    this.renderPlayerAbilities(sheet);
+  },
+
+  /* Equipamentos with Automatic Peso & Carga Math */
+  prefixField(inputId, sign) {
+    const el = document.getElementById(inputId);
+    const raw = el.value.trim().replace(/^[+-]/, '');
+    el.value = (sign === '+' ? '+' : '') + (raw || '1');
+    el.focus();
+  },
+
+  parseCapacityMod(rawStr) {
+    const str = String(rawStr || '').trim();
+    if (!str) return { bonus: 0, cost: 0 };
+    if (str.startsWith('+')) {
+      const num = parseFloat(str.slice(1).replace(',', '.')) || 0;
+      return { bonus: Math.abs(num), cost: 0 };
+    }
+    const num = Math.abs(parseFloat(str.replace('-', '').replace(',', '.')) || 0);
+    return { bonus: 0, cost: num };
+  },
+
+  computeCapacityTotals(sheet) {
+    let maxCarga = Number(sheet.baseCarga ?? 10);
+    let usedCarga = 0;
+    let maxPeso = Number(sheet.basePeso ?? 20);
+    let usedPeso = 0;
+
+    (sheet.equipment || []).forEach(item => {
+      const c = this.parseCapacityMod(item.cargaRaw);
+      const p = this.parseCapacityMod(item.pesoRaw);
+      maxCarga += c.bonus;
+      usedCarga += c.cost;
+      maxPeso += p.bonus;
+      usedPeso += p.cost;
+    });
+
+    const remCarga = +(maxCarga - usedCarga).toFixed(2);
+    const remPeso = +(maxPeso - usedPeso).toFixed(2);
+    return {
+      remCarga, maxCarga,
+      remPeso, maxPeso,
+      cargaText: `${remCarga}/${maxCarga} • ${remPeso}/${maxPeso}`
+    };
+  },
+
+  editBaseCapacity(type) {
+    const world = this.currentWorld();
+    const sheet = this.getPlayerSheet(world);
+    const label = type === 'carga' ? 'Carga Base Máxima' : 'Peso Base Máximo';
+    const cur = type === 'carga' ? (sheet.baseCarga ?? 10) : (sheet.basePeso ?? 20);
+    const modal = document.getElementById('app-modal-content');
+    modal.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 class="medieval-title" style="font-size:1.1rem;">Editar ${label}</h3>
+        <button class="btn btn-sm btn-danger" onclick="app.closeModal()">✕</button>
+      </div>
+      <form onsubmit="app.saveBaseCapacity(event, '${type}')" style="display:flex; gap:8px;">
+        <input id="base-cap-input" type="number" step="0.5" required value="${cur}" />
+        <button type="submit" class="btn btn-primary">Salvar</button>
+      </form>
+    `;
+    document.getElementById('app-modal').classList.remove('hidden');
+  },
+
+  saveBaseCapacity(e, type) {
+    e.preventDefault();
+    const world = this.currentWorld();
+    const sheet = this.getPlayerSheet(world);
+    const num = parseFloat(document.getElementById('base-cap-input').value);
+    if (!isNaN(num)) {
+      if (type === 'carga') sheet.baseCarga = num;
+      else sheet.basePeso = num;
+      this.syncPlayerToWorldEntities(world, sheet);
+      this.persistVault(true);
+      this.renderPlayerEquipment(sheet);
+    }
+    this.closeModal();
+  },
+
+  addPlayerEquipment(e) {
+    e.preventDefault();
+    const world = this.currentWorld();
+    const sheet = this.getPlayerSheet(world);
+    const name = document.getElementById('eq-name').value.trim();
+    const cargaRaw = document.getElementById('eq-carga').value.trim() || '0';
+    const pesoRaw = document.getElementById('eq-peso').value.trim() || '0';
+    const notes = document.getElementById('eq-notes').value.trim();
+    if (!name) return;
+
+    sheet.equipment.push({ name, cargaRaw, pesoRaw, notes });
+    document.getElementById('eq-name').value = '';
+    document.getElementById('eq-carga').value = '';
+    document.getElementById('eq-peso').value = '';
+    document.getElementById('eq-notes').value = '';
+
+    this.syncPlayerToWorldEntities(world, sheet);
+    this.persistVault(true);
+    this.renderPlayerEquipment(sheet);
+  },
+
+  renderPlayerEquipment(sheet) {
+    const totals = this.computeCapacityTotals(sheet);
+    const cEl = document.getElementById('pl-carga-display');
+    const pEl = document.getElementById('pl-peso-display');
+    cEl.textContent = `${totals.remCarga} / ${totals.maxCarga}`;
+    cEl.style.color = totals.remCarga < 0 ? '#e38686' : 'var(--gold-bright)';
+    pEl.textContent = `${totals.remPeso} / ${totals.maxPeso}`;
+    pEl.style.color = totals.remPeso < 0 ? '#e38686' : 'var(--gold-bright)';
+
+    const container = document.getElementById('pl-equipment-list');
+    if (!sheet.equipment.length) {
+      container.innerHTML = `<div style="color:var(--gold-muted); text-align:center; padding:14px;">Nenhum equipamento na mochila.</div>`;
+      return;
+    }
+
+    container.innerHTML = sheet.equipment.map((eq, idx) => {
+      const cIsBonus = String(eq.cargaRaw).trim().startsWith('+');
+      const pIsBonus = String(eq.pesoRaw).trim().startsWith('+');
+      return `
+        <div class="card-medieval" style="padding:12px; margin-bottom:8px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <strong style="font-family:var(--font-serif); color:var(--gold-bright);">${this.escapeHtml(eq.name)}</strong>
+              <span class="badge-pill" style="margin-left:6px; padding:2px 8px; font-size:0.7rem; color:${cIsBonus ? '#9be0b5' : 'var(--gold-primary)'};">
+                Carga: ${this.escapeHtml(eq.cargaRaw)}
+              </span>
+              <span class="badge-pill" style="margin-left:4px; padding:2px 8px; font-size:0.7rem; color:${pIsBonus ? '#9be0b5' : 'var(--gold-primary)'};">
+                Peso: ${this.escapeHtml(eq.pesoRaw)}
+              </span>
+            </div>
+            <button class="btn btn-sm btn-danger" onclick="app.deletePlayerEquipment(${idx})">✕</button>
+          </div>
+          ${eq.notes ? `<div style="font-size:0.82rem; color:var(--gold-muted); margin-top:6px;">${this.escapeHtml(eq.notes)}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+  },
+
+  deletePlayerEquipment(idx) {
+    const world = this.currentWorld();
+    const sheet = this.getPlayerSheet(world);
+    sheet.equipment.splice(idx, 1);
+    this.syncPlayerToWorldEntities(world, sheet);
+    this.persistVault(true);
+    this.renderPlayerEquipment(sheet);
+  },
+
+  /* Floating Projection Controls */
+  toggleExpandProjection() {
+    document.getElementById('floating-projection').classList.toggle('expanded');
+  },
+
+  hideProjectionLocally() {
+    const world = this.currentWorld();
+    if (world && world.projectedImage) {
+      this.dismissedProjectionSrc = world.projectedImage.src;
+    }
+    document.getElementById('floating-projection').classList.add('hidden');
+  },
+
+  escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+};
+
+window.app = app;
+
+document.addEventListener('click', () => {
+  document.querySelectorAll('.nav-menu').forEach(m => m.classList.add('hidden'));
+});
+
+window.addEventListener('DOMContentLoaded', () => app.init());
+  <script type="module">
+    // 1. Importando as ferramentas do Firebase (JÁ CORRIGIDO)
+    import { initializeApp } from "https://gstatic.com";
+    import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://gstatic.com";
+    import { getFirestore, doc, setDoc, getDoc } from "https://gstatic.com";
+
+    // 2. Suas chaves exatas do projeto Mentally RPG (JÁ CORRIGIDO)
+    const firebaseConfig = {
+      apiKey: "AIzaSyCUiLuLOdQA2D8YkITi4wMAL5cGITCwTrs",
+      authDomain: "https://firebaseapp.com",
+      projectId: "mentally-rpg",
+      storageBucket: "mentally-rpg.firebasestorage.app",
+      messagingSenderId: "29752356437",
+      appId: "1:29752356437:web:78642ffd134842fce1eedc",
+      measurementId: "G-DL3CPTZR16"
+    };
+
+    // 3. Inicializando o Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let usuarioAtual = null;
+
+    // 4. Função do botão de Login com Google
+    document.getElementById("btn-login").addEventListener("click", () => {
+      signInWithPopup(auth, provider)
+        .then((result) => {
+          console.log("Logado com sucesso:", result.user.displayName);
+        })
+        .catch((error) => {
+          alert("Erro ao fazer login: " + error.message);
+        });
+    });
+
+    // 5. Monitora se o jogador está logado e carrega o progresso
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        usuarioAtual = user;
+        document.getElementById("btn-login").style.display = "none";
+        const info = document.getElementById("info-usuario");
+        info.style.display = "inline-block";
+        info.innerText = "Jogador: " + user.displayName;
+        await carregarProgresso();
+      }
+    });
+
+    // 6. FUNÇÃO DE SALVAMENTO AUTOMÁTICO
+    window.salvarProgresso = async function(dadosDoJogo) {
+      if (!usuarioAtual) {
+        console.warn("Jogador não está logado. Progresso não salvo na nuvem.");
+        return;
+      }
+      try {
+        await setDoc(doc(db, "jogadores", usuarioAtual.uid), {
+          nome: usuarioAtual.displayName,
+          progresso: dadosDoJogo,
+          ultimaAtualizacao: new Date()
+        }, { merge: true });
+        console.log("Progresso salvo automaticamente!");
+      } catch (e) {
+        console.error("Erro ao salvar:", e);
+      }
+    };
+
+    // 7. FUNÇÃO PARA CARREGAR O SAVE
+    async function carregarProgresso() {
+      if (!usuarioAtual) return;
+      const docRef = doc(db, "jogadores", usuarioAtual.uid);
+      const docSnap = await getDoc(docRef);
+      if (docSnap.exists()) {
+        const dadosSalvos = docSnap.data().progresso;
+        console.log("Save encontrado:", dadosSalvos);
+      } else {
+        console.log("Nenhum save anterior encontrado. Criando novo jogo...");
+      }
+    }
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyCUiLuLOdQA2D8YkITi4wMAL5cGITCwTrs",
+    authDomain: "mentally-rpg.firebaseapp.com",
+    projectId: "mentally-rpg",
+    storageBucket: "mentally-rpg.firebasestorage.app",
+    messagingSenderId: "29752356437",
+    appId: "1:29752356437:web:78642ffd134842fce1eedc",
+    measurementId: "G-DL3CPTZR16"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+</body>
+</html>

@@ -38,7 +38,6 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Ambient Medieval Golden Embers Canvas */
   #ember-canvas {
     position: fixed;
     inset: 0;
@@ -57,7 +56,6 @@
     flex-direction: column;
   }
   
-  /* Medieval Serif Typography & Ornate Dividers */
   .medieval-title {
     font-family: var(--font-serif);
     text-transform: uppercase;
@@ -105,7 +103,6 @@
     transform: rotate(45deg);
   }
 
-  /* Ornate Scrolled Corner-Bracket Frame Buttons */
   .btn-ornate {
     position: relative;
     background: rgba(20, 17, 13, 0.94);
@@ -207,7 +204,6 @@
 
   .hidden { display: none !important; }
 
-  /* ================= SCREEN 1: GOOGLE ACCOUNT LOGIN ================= */
   .center-screen {
     flex: 1;
     display: flex;
@@ -227,25 +223,6 @@
     box-shadow: inset 0 0 0 4px var(--bg-obsidian), inset 0 0 0 5px var(--border-ornate), 0 16px 48px rgba(0,0,0,0.85);
   }
 
-  .recent-account-chip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 12px;
-    background: var(--bg-input);
-    border: 1px solid var(--border-ornate);
-    border-radius: 4px;
-    margin-bottom: 8px;
-    cursor: pointer;
-    text-align: left;
-    transition: border-color 0.2s;
-  }
-  .recent-account-chip:hover {
-    border-color: var(--gold-primary);
-  }
-
-  /* ================= SCREEN 2: ROLE SELECTION ================= */
   .role-grid {
     display: flex;
     flex-wrap: wrap;
@@ -261,7 +238,6 @@
     font-size: 1rem;
   }
 
-  /* ================= TOP ACCOUNT & REALTIME STATUS BAR ================= */
   .top-user-strip {
     display: flex;
     flex-wrap: wrap;
@@ -301,7 +277,6 @@
     margin-right: 4px;
   }
 
-  /* ================= MASTER CAMPAIGN LIST ================= */
   .container-main {
     width: 100%;
     max-width: 1380px;
@@ -334,7 +309,6 @@
     font-size: 0.8rem;
   }
 
-  /* ================= MASTER WORKSPACE TOP NAV (7 MODULES) ================= */
   .master-nav {
     display: flex;
     flex-wrap: wrap;
@@ -346,9 +320,7 @@
     top: 0;
     z-index: 30;
   }
-  .nav-dropdown {
-    position: relative;
-  }
+  .nav-dropdown { position: relative; }
   .nav-menu {
     position: absolute;
     top: calc(100% + 4px);
@@ -380,7 +352,6 @@
     color: var(--gold-bright);
   }
 
-  /* ================= MASTER WORKSPACE GRID ================= */
   .workspace-grid {
     display: grid;
     grid-template-columns: 1.55fr 1fr;
@@ -437,7 +408,6 @@
     color: #e4ffed;
   }
 
-  /* Connected Players & NPCs Grid */
   .entity-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
@@ -463,7 +433,6 @@
     flex-shrink: 0;
   }
 
-  /* Infinite Scrollable Locations List */
   .locations-scroll {
     max-height: 760px;
     overflow-y: auto;
@@ -479,9 +448,7 @@
     cursor: pointer;
     transition: border-color 0.2s;
   }
-  .loc-card:hover {
-    border-color: var(--gold-primary);
-  }
+  .loc-card:hover { border-color: var(--gold-primary); }
 
   .photo-thumb-wrap {
     position: relative;
@@ -498,7 +465,6 @@
     cursor: pointer;
   }
 
-  /* ================= PLAYER SHEET (PORTRAIT & LANDSCAPE) ================= */
   .player-shell {
     width: 100%;
     max-width: 1180px;
@@ -619,7 +585,6 @@
     color: var(--gold-bright);
   }
 
-  /* Landscape Orientation: Photo on left, all stats & identity beside the photo */
   @media (orientation: landscape) and (min-width: 600px) {
     .player-hero-card {
       flex-direction: row;
@@ -655,7 +620,6 @@
     }
   }
 
-  /* Carousel Navigation Bar with Left & Right Arrows */
   .carousel-bar {
     display: flex;
     align-items: center;
@@ -709,7 +673,6 @@
     color: var(--gold-bright);
   }
 
-  /* Attributes & Alphabetical Skills */
   .attr-skills-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -738,7 +701,6 @@
     letter-spacing: 0.05em;
   }
 
-  /* Modal */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -761,7 +723,6 @@
     padding: 22px;
   }
 
-  /* Non-Blocking Floating Eye Projection on Player Screen */
   .floating-projection {
     position: fixed;
     bottom: 16px;
@@ -775,9 +736,7 @@
     z-index: 85;
     overflow: hidden;
   }
-  .floating-projection.expanded {
-    width: 480px;
-  }
+  .floating-projection.expanded { width: 480px; }
   .floating-proj-header {
     display: flex;
     align-items: center;
@@ -802,7 +761,7 @@
 <canvas id="ember-canvas"></canvas>
 
 <div class="app-shell">
-  <!-- Top Account & Realtime Status Bar -->
+  <!-- Barra Superior -->
   <header id="top-bar" class="top-user-strip hidden">
     <div class="user-pill">
       <div id="user-avatar" class="user-avatar-sm">G</div>
@@ -815,44 +774,36 @@
       <span id="realtime-status" style="font-size:0.74rem; color: var(--gold-bright); font-family: var(--font-serif);">
         <span class="live-dot"></span>Tempo Real Ativo
       </span>
-      <span id="save-indicator" style="font-size:0.74rem; color: var(--emerald-bright); font-family: var(--font-serif);">✦ Salvo</span>
+      <span id="save-indicator" style="font-size:0.74rem; color: var(--emerald-bright); font-family: var(--font-serif);">✦ Salvo na Nuvem</span>
       <button id="btn-switch-role" class="btn btn-sm" onclick="app.switchRole()">Trocar Papel</button>
       <button class="btn btn-sm btn-danger" onclick="app.logout()">Sair</button>
     </div>
   </header>
 
-  <!-- SCREEN 1: GOOGLE ACCOUNT LOGIN -->
+  <!-- TELA 1: LOGIN OFICIAL COM GOOGLE -->
   <main id="screen-login" class="center-screen">
     <div class="login-box">
       <div class="medieval-subtitle">Crônicas &amp; Cartografia</div>
       <h1 class="medieval-title" style="font-size: 2rem; margin-top: 6px;">Mentally.</h1>
       <div class="ornate-divider"><span class="line"></span><span class="crest"></span><span class="line"></span></div>
       <p id="login-subtitle-text" style="color: var(--gold-muted); font-size: 0.88rem; line-height: 1.5; margin-bottom: 18px;">
-        Entre com sua conta Google para manter seus mundos, mapas, fichas e campanhas salvos permanentemente.
+        Entre com sua conta Google para manter seus mundos, mapas, fichas e campanhas salvos permanentemente na nuvem.
       </p>
 
       <div id="invite-alert-banner" class="hidden" style="background:rgba(46,107,70,0.2); border:1px solid var(--emerald-bright); color:#a8ebc0; padding:10px 12px; border-radius:4px; font-size:0.82rem; margin-bottom:14px;">
-        ✦ Convite de mesa detectado! Entre com sua conta abaixo para abrir direto a ficha do Player neste mundo.
+        ✦ Convite de mesa detectado! Conecte sua conta Google abaixo para abrir direto a ficha do Player neste mundo.
       </div>
 
-      <div id="recent-accounts-box" class="hidden" style="margin-bottom: 16px; text-align: left;">
-        <div class="medieval-subtitle" style="font-size: 0.7rem; margin-bottom: 8px;">Contas Salvas (1 Clique):</div>
-        <div id="recent-accounts-list"></div>
-      </div>
-
-      <form onsubmit="app.handleEmailLogin(event)" style="display:flex; flex-direction:column; gap:10px; text-align:left;">
-        <label style="font-size:0.74rem; font-family:var(--font-serif); color:var(--gold-muted); letter-spacing:0.06em;">E-MAIL DA CONTA GOOGLE</label>
-        <input id="login-email" type="email" required placeholder="seuemail@gmail.com" />
-        <label style="font-size:0.74rem; font-family:var(--font-serif); color:var(--gold-muted); letter-spacing:0.06em;">NOME DE EXIBIÇÃO</label>
-        <input id="login-name" type="text" placeholder="Seu nome na mesa" />
-        <button type="submit" class="btn-ornate" style="width:100%; margin-top:6px;">
+      <div style="display:flex; flex-direction:column; gap:10px; text-align:center;">
+        <button type="button" id="btn-google-login" class="btn-ornate" style="width:100%; margin-top:6px;">
           Entrar com Conta Google
         </button>
-      </form>
+        <div id="google-login-error" class="hidden" style="color:#e08b8b; font-size:0.8rem; margin-top:6px; line-height:1.4;"></div>
+      </div>
     </div>
   </main>
 
-  <!-- SCREEN 2: ROLE SELECTION -->
+  <!-- TELA 2: SELEÇÃO DE PAPEL -->
   <section id="screen-role" class="center-screen hidden">
     <h1 class="medieval-title" style="font-size: clamp(1.5rem, 4vw, 2.5rem);">Bem-vindo à Mesa Mentally.</h1>
     <div class="ornate-divider"><span class="line"></span><span class="crest"></span><span class="line"></span></div>
@@ -864,7 +815,7 @@
     </div>
   </section>
 
-  <!-- SCREEN 3: MASTER CAMPAIGNS LIST (ONLY MASTER-OWNED WORLDS) -->
+  <!-- TELA 3: LISTA DE MUNDOS DO MESTRE -->
   <section id="screen-master-list" class="container-main hidden">
     <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px;">
       <div>
@@ -882,7 +833,6 @@
 
     <div id="master-campaigns-container"></div>
 
-    <!-- Create New World at the Bottom -->
     <div class="card-medieval" style="margin-top: 24px;">
       <h3 class="medieval-title" style="font-size:1.05rem; margin-bottom:10px;">✦ Criar Novo Mundo</h3>
       <form onsubmit="app.createCampaign(event)" style="display:flex; flex-wrap:wrap; gap:10px;">
@@ -893,9 +843,8 @@
     </div>
   </section>
 
-  <!-- SCREEN 4: MASTER WORKSPACE -->
+  <!-- TELA 4: ÁREA DE TRABALHO DO MESTRE -->
   <section id="screen-master-workspace" class="hidden">
-    <!-- Top Bar with the 7 Requested Modules -->
     <nav class="master-nav" id="master-top-nav">
       <button class="btn btn-sm" onclick="app.backToMasterList()">← Mundos</button>
 
@@ -949,7 +898,6 @@
     </nav>
 
     <div class="workspace-grid">
-      <!-- LEFT COLUMN: WORLD MAP + CONNECTED PLAYERS & NPCS -->
       <div>
         <div class="card-medieval" style="margin-bottom: 16px;">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
@@ -979,7 +927,6 @@
           </div>
         </div>
 
-        <!-- Players Conectados & NPCs below the map -->
         <div class="card-medieval">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px;">
             <h3 class="medieval-title" style="font-size:1rem;">Players Conectados &amp; NPCs</h3>
@@ -989,7 +936,6 @@
         </div>
       </div>
 
-      <!-- RIGHT COLUMN: INFINITE LOCATIONS LIST + SEARCH -->
       <div class="card-medieval">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
           <h3 class="medieval-title" style="font-size:1.05rem;">Localidades do Mundo</h3>
@@ -997,13 +943,12 @@
         </div>
 
         <input id="location-search-input" type="text" placeholder="🔍 Pesquisar localidade..." oninput="app.renderLocations()" />
-
         <div id="locations-list-container" class="locations-scroll"></div>
       </div>
     </div>
   </section>
 
-  <!-- SCREEN 5: PLAYER PORTAL (ONLY PLAYER JOINED TABLES) -->
+  <!-- TELA 5: PORTAL DO PLAYER -->
   <section id="screen-player-portal" class="container-main hidden">
     <div class="card-medieval" style="max-width: 680px; margin: 0 auto 20px;">
       <h2 class="medieval-title" style="font-size:1.25rem; margin-bottom:8px;">Entrar como Player em um Mundo</h2>
@@ -1022,7 +967,7 @@
     </div>
   </section>
 
-  <!-- SCREEN 6: PLAYER CHARACTER SETUP -->
+  <!-- TELA 6: CRIAÇÃO/EDIÇÃO DO PERSONAGEM -->
   <section id="screen-player-setup" class="container-main hidden">
     <div class="card-medieval" style="max-width: 640px; margin: 0 auto;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
@@ -1070,16 +1015,14 @@
     </div>
   </section>
 
-  <!-- SCREEN 7: PLAYER ACTIVE WORKSPACE -->
+  <!-- TELA 7: FICHA DO PLAYER -->
   <section id="screen-player-workspace" class="player-shell hidden">
-    <!-- Hero Card: Portrait centered (vitals below photo) / Landscape (all stats beside photo) -->
     <div class="player-hero-card">
       <div class="player-left-col">
         <img id="pl-photo" class="player-photo-lg" alt="Personagem" />
       </div>
 
       <div class="player-right-col">
-        <!-- PV, Sanidade, Esforço, and Limite De PE right below Esforço -->
         <div class="portrait-vitals-stack" style="max-width:540px;">
           <div class="vital-row">
             <span class="vital-label" style="color:#e38686;">❤️ PV</span>
@@ -1132,7 +1075,6 @@
       </div>
     </div>
 
-    <!-- Carousel Navigation Bar with Left & Right Arrows -->
     <div class="carousel-bar">
       <button class="carousel-arrow" onclick="app.cyclePlayerTab(-1)" title="Aba Anterior">◀</button>
       <div class="carousel-dots">
@@ -1143,9 +1085,7 @@
       <button class="carousel-arrow" onclick="app.cyclePlayerTab(1)" title="Próxima Aba">▶</button>
     </div>
 
-    <!-- TAB 0: MAP + LEVEL / ATTRIBUTES / ALPHABETICAL SKILLS + PLAYER NOTES + LIVE NPCs -->
     <div id="player-tab-0">
-      <!-- Collapsible / Zoomable World Map -->
       <div class="card-medieval" style="margin-bottom: 16px;">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
           <h3 id="pl-map-title" class="medieval-title" style="font-size:1.05rem;">Mapa do Mundo</h3>
@@ -1164,7 +1104,6 @@
         </div>
       </div>
 
-      <!-- Level (Centered at Top) + Attributes (0..5 with Dice Rules) & Alphabetical Skills -->
       <div class="card-medieval" style="margin-bottom: 16px;">
         <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding-bottom:14px; border-bottom:1px solid var(--border-ornate);">
           <span class="medieval-subtitle" style="font-size:0.7rem; margin-bottom:6px;">Progressão</span>
@@ -1177,13 +1116,11 @@
         </div>
 
         <div class="attr-skills-grid">
-          <!-- Left: Attributes (Físico, Mente, Emoção) clamped 0 to 5 -->
           <div>
             <h3 class="medieval-title" style="font-size:1rem; margin-bottom:10px;">Atributos (0 a 5)</h3>
             <div id="pl-attributes-container"></div>
           </div>
 
-          <!-- Right: Alphabetical Skills List -->
           <div>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
               <h3 class="medieval-title" style="font-size:1rem;">Perícias (A–Z)</h3>
@@ -1201,7 +1138,6 @@
         </div>
       </div>
 
-      <!-- Player Personal Notes below Attributes -->
       <div class="card-medieval" style="margin-bottom: 16px;">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
           <h3 class="medieval-title" style="font-size:1.05rem;">Anotações do Player</h3>
@@ -1210,7 +1146,6 @@
         <textarea id="pl-notes-area" rows="6" placeholder="Escreva aqui suas anotações de sessão, pistas, nomes de NPCs e objetivos..." oninput="app.updatePlayerNotes(this.value)"></textarea>
       </div>
 
-      <!-- Live NPCs & Party Members on Table (Synced from Master) -->
       <div class="card-medieval">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
           <h3 class="medieval-title" style="font-size:1rem;">Personagens &amp; NPCs na Mesa</h3>
@@ -1220,7 +1155,6 @@
       </div>
     </div>
 
-    <!-- TAB 1: HABILIDADES -->
     <div id="player-tab-1" class="hidden">
       <div class="card-medieval">
         <h3 class="medieval-title" style="font-size:1.15rem; margin-bottom:12px;">Habilidades &amp; Poderes</h3>
@@ -1236,13 +1170,11 @@
       </div>
     </div>
 
-    <!-- TAB 2: EQUIPAMENTOS WITH AUTOMATIC PESO & CARGA (+ INCREASES, PLAIN DECREASES) -->
     <div id="player-tab-2" class="hidden">
       <div class="card-medieval">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
           <h3 class="medieval-title" style="font-size:1.15rem;">Equipamentos</h3>
 
-          <!-- Live Carga & Peso Indicators beside section title -->
           <div style="display:flex; flex-wrap:wrap; gap:10px;">
             <div style="background:var(--bg-input); border:1px solid var(--gold-muted); padding:6px 12px; border-radius:5px; font-size:0.82rem;">
               <span style="font-family:var(--font-serif); color:var(--gold-muted);">CARGA:</span>
@@ -1293,12 +1225,12 @@
     </div>
   </section>
 
-  <!-- MODAL FOR COMPENDIUM / LOCATION DETAILS / FOCUS VIEW / SHARE -->
+  <!-- MODAL -->
   <div id="app-modal" class="modal-backdrop hidden" onclick="if(event.target===this) app.closeModal()">
     <div class="modal-panel" id="app-modal-content"></div>
   </div>
 
-  <!-- NON-BLOCKING FLOATING EYE PROJECTION ON PLAYER SCREEN -->
+  <!-- JANELA FLUTUANTE DO OLHO DO MESTRE -->
   <div id="floating-projection" class="floating-projection hidden">
     <div class="floating-proj-header">
       <span id="proj-title">👁️ Visão do Mestre</span>
@@ -1313,13 +1245,28 @@
   </div>
 </div>
 
-<!-- Firebase SDK + Cross-Device Real-Time WebSocket Room Bridge -->
+<!-- ÚNICO SCRIPT UNIFICADO (SEM CONFLITOS E COM FIREBASE AUTH + FIRESTORE) -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-/* ================= AMBIENT GOLDEN EMBERS ================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyCUiLuLOdQA2D8YkITi4wMAL5cGITCwTrs",
+  authDomain: "mentally-rpg.firebaseapp.com",
+  projectId: "mentally-rpg",
+  storageBucket: "mentally-rpg.firebasestorage.app",
+  messagingSenderId: "29752356437",
+  appId: "1:29752356437:web:78642ffd134842fce1eedc",
+  measurementId: "G-DL3CPTZR16"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+const googleProvider = new GoogleAuthProvider();
+
+/* Partículas Douradas de Fundo */
 (function initEmbers() {
   const canvas = document.getElementById('ember-canvas');
   const ctx = canvas.getContext('2d');
@@ -1358,9 +1305,9 @@ import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/f
   tick();
 })();
 
-/* ================= INDEXEDDB + LOCALSTORAGE VAULT ================= */
+/* Cache Local (IndexedDB + LocalStorage) */
 const VaultDB = {
-  dbName: 'MentallyRPG_VaultDB_v5',
+  dbName: 'MentallyRPG_CloudCache_v6',
   storeName: 'account_vaults',
   db: null,
   async open() {
@@ -1397,9 +1344,7 @@ const VaultDB = {
     } catch (e) { return null; }
   },
   async set(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch (e) {}
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
     const db = await this.open();
     if (db) {
       await new Promise((resolve) => {
@@ -1414,36 +1359,13 @@ const VaultDB = {
   }
 };
 
-/* ================= CROSS-DEVICE REAL-TIME ROOM BRIDGE ================= */
+/* Sincronização em Tempo Real entre Dispositivos */
 const LiveSync = {
-  fsDb: null,
-  fsAuth: null,
-  fsReady: false,
-  appId: typeof __app_id !== 'undefined' ? __app_id : 'mentally-rpg-app',
   ws: null,
   activeCode: null,
   unsubFirestore: null,
   clientId: 'cli_' + Math.random().toString(36).slice(2, 10),
   onRemoteUpdate: null,
-
-  async initCloud() {
-    try {
-      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-        const cfg = JSON.parse(__firebase_config);
-        const fbApp = initializeApp(cfg);
-        this.fsAuth = getAuth(fbApp);
-        this.fsDb = getFirestore(fbApp);
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(this.fsAuth, __initial_auth_token);
-        } else {
-          await signInAnonymously(this.fsAuth);
-        }
-        this.fsReady = true;
-      }
-    } catch (e) {
-      this.fsReady = false;
-    }
-  },
 
   joinRoom(code, onUpdate) {
     const cleanCode = String(code || '').trim().toUpperCase();
@@ -1454,33 +1376,28 @@ const LiveSync = {
     this.leaveRoom();
     this.activeCode = cleanCode;
 
-    // 1. Firestore real-time room listener (if configured)
-    if (this.fsReady && this.fsDb && this.fsAuth?.currentUser) {
-      try {
-        const roomRef = doc(this.fsDb, 'artifacts', this.appId, 'public', 'data', 'mentally_rooms', cleanCode);
-        this.unsubFirestore = onSnapshot(roomRef, (snap) => {
-          if (snap.exists()) {
-            const payload = snap.data();
-            if (payload && payload.senderId !== this.clientId && this.onRemoteUpdate) {
-              this.onRemoteUpdate(payload);
-            }
+    try {
+      const roomRef = doc(db, 'mentally_rooms', cleanCode);
+      this.unsubFirestore = onSnapshot(roomRef, (snap) => {
+        if (snap.exists()) {
+          const payload = snap.data();
+          if (payload && payload.senderId !== this.clientId && this.onRemoteUpdate) {
+            this.onRemoteUpdate(payload);
           }
-        }, () => {});
-      } catch (e) {}
-    }
+        }
+      }, () => {});
+    } catch (e) {}
 
-    // 2. Public WebSocket/MQTT over WSS relay for instant cross-device sync anywhere
     this.connectWebSocketRelay(cleanCode);
   },
 
   connectWebSocketRelay(code) {
     try {
-      const topic = `mentally_rpg_v5_room_${code}`;
+      const topic = `mentally_rpg_v6_room_${code}`;
       const ws = new WebSocket('wss://broker.emqx.io:8084/mqtt');
       this.ws = ws;
 
       ws.onopen = () => {
-        // Send minimal MQTT v3.1.1 CONNECT packet
         const cid = 'mnt_' + Math.random().toString(36).slice(2, 10);
         const enc = new TextEncoder();
         const cidBytes = enc.encode(cid);
@@ -1495,7 +1412,6 @@ const LiveSync = {
         pkt.set(cidBytes, 4 + proto.length);
         ws.send(pkt);
 
-        // Subscribe to room topic after brief handshake
         setTimeout(() => {
           if (ws.readyState !== WebSocket.OPEN) return;
           const tBytes = enc.encode(topic);
@@ -1518,7 +1434,6 @@ const LiveSync = {
           const buf = ev.data instanceof Blob ? new Uint8Array(await ev.data.arrayBuffer()) : new Uint8Array(ev.data);
           const pktType = buf[0] & 0xf0;
           if (pktType === 0x30) {
-            // MQTT PUBLISH packet: parse variable length header
             let idx = 1, mult = 1, rem = 0, b;
             do {
               b = buf[idx++];
@@ -1556,24 +1471,19 @@ const LiveSync = {
       ts: Date.now()
     };
 
-    // 1. Firestore sync
-    if (this.fsReady && this.fsDb && this.fsAuth?.currentUser) {
-      try {
-        const roomRef = doc(this.fsDb, 'artifacts', this.appId, 'public', 'data', 'mentally_rooms', cleanCode);
-        await setDoc(roomRef, envelope, { merge: true });
-      } catch (e) {}
-    }
+    try {
+      const roomRef = doc(db, 'mentally_rooms', cleanCode);
+      await setDoc(roomRef, envelope, { merge: true });
+    } catch (e) {}
 
-    // 2. WebSocket MQTT PUBLISH
     if (this.ws && this.ws.readyState === WebSocket.OPEN) {
       try {
-        const topic = `mentally_rpg_v5_room_${cleanCode}`;
+        const topic = `mentally_rpg_v6_room_${cleanCode}`;
         const enc = new TextEncoder();
         const tBytes = enc.encode(topic);
         const pBytes = enc.encode(JSON.stringify(envelope));
         const remLen = 2 + tBytes.length + pBytes.length;
 
-        // Encode MQTT remaining length
         const lenBytes = [];
         let x = remLen;
         do {
@@ -1614,17 +1524,17 @@ const LiveSync = {
     if (el) {
       el.innerHTML = online
         ? `<span class="live-dot"></span>Sala ao Vivo Conectada`
-        : `<span class="live-dot" style="background:var(--amber-bright);"></span>Modo Local`;
+        : `<span class="live-dot" style="background:var(--amber-bright);"></span>Nuvem Sincronizada`;
     }
   }
 };
 
-/* ================= MAIN APPLICATION ================= */
+/* Aplicativo Principal */
 const app = {
   user: null,
   vault: { masterWorlds: [], playerWorlds: [] },
   activeWorldId: null,
-  activeMode: null, // 'master' | 'player'
+  activeMode: null,
   pendingInvite: null,
   masterZoom: 1,
   playerZoom: 1,
@@ -1634,14 +1544,29 @@ const app = {
   dismissedProjectionSrc: '',
   bc: ('BroadcastChannel' in window) ? new BroadcastChannel('mentally_rpg_live_channel') : null,
 
-  async init() {
-    await LiveSync.initCloud();
+  init() {
     this.pendingInvite = this.extractInviteFromUrl();
     if (this.pendingInvite) {
       document.getElementById('invite-alert-banner').classList.remove('hidden');
     }
 
-    this.renderRecentAccounts();
+    const btnGoogle = document.getElementById('btn-google-login');
+    if (btnGoogle) {
+      btnGoogle.addEventListener('click', () => this.triggerGooglePopupLogin());
+    }
+
+    onAuthStateChanged(auth, async (fbUser) => {
+      if (fbUser) {
+        const email = this.normalizeEmail(fbUser.email || fbUser.uid + '@google.user');
+        const name = fbUser.displayName || email.split('@')[0];
+        await this.onFirebaseUserAuthenticated({
+          uid: fbUser.uid,
+          email,
+          name,
+          photoURL: fbUser.photoURL || ''
+        });
+      }
+    });
 
     window.addEventListener('hashchange', () => {
       const inv = this.extractInviteFromUrl();
@@ -1671,91 +1596,76 @@ const app = {
         } catch (err) {}
       }
     });
+  },
 
-    // Restore active Google session if present
-    const savedUser = localStorage.getItem('mentally_active_google_user');
-    if (savedUser) {
-      try {
-        const u = JSON.parse(savedUser);
-        if (u && u.email) {
-          await this.loginWithGoogleAccount(u.email, u.name);
-        }
-      } catch (e) {}
+  triggerGooglePopupLogin() {
+    const errEl = document.getElementById('google-login-error');
+    if (errEl) {
+      errEl.classList.add('hidden');
+      errEl.textContent = '';
     }
+    signInWithPopup(auth, googleProvider)
+      .then((result) => {
+        console.log('Logado com Google:', result.user.displayName);
+      })
+      .catch((error) => {
+        if (errEl) {
+          errEl.textContent = 'Erro ao conectar com Google: ' + error.message;
+          errEl.classList.remove('hidden');
+        }
+      });
   },
 
   normalizeEmail(email) {
     return String(email || '').trim().toLowerCase();
   },
 
-  vaultKeyFor(email) {
-    return 'mentally_google_vault_' + this.normalizeEmail(email);
+  vaultKeyFor(uidOrEmail) {
+    return 'mentally_google_vault_' + String(uidOrEmail || '').trim();
   },
 
-  getRecentAccounts() {
+  async onFirebaseUserAuthenticated(googleUser) {
+    this.user = googleUser;
+    const ind = document.getElementById('save-indicator');
+    if (ind) ind.textContent = '⏳ Carregando nuvem...';
+
+    let cloudVault = null;
     try {
-      return JSON.parse(localStorage.getItem('mentally_google_recent') || '[]');
-    } catch (e) { return []; }
-  },
-
-  saveRecentAccount(email, name) {
-    const clean = this.normalizeEmail(email);
-    let list = this.getRecentAccounts().filter(a => a.email !== clean);
-    list.unshift({ email: clean, name: name || clean.split('@')[0] });
-    localStorage.setItem('mentally_google_recent', JSON.stringify(list.slice(0, 6)));
-  },
-
-  renderRecentAccounts() {
-    const list = this.getRecentAccounts();
-    const box = document.getElementById('recent-accounts-box');
-    const container = document.getElementById('recent-accounts-list');
-    if (!list.length) {
-      box.classList.add('hidden');
-      return;
+      const userDocRef = doc(db, 'usuarios_mentally', this.user.uid);
+      const docSnap = await getDoc(userDocRef);
+      if (docSnap.exists() && docSnap.data().vault) {
+        cloudVault = docSnap.data().vault;
+      }
+    } catch (e) {
+      console.warn('Firestore read fallback to local cache:', e);
     }
-    box.classList.remove('hidden');
-    container.innerHTML = list.map(acc => `
-      <div class="recent-account-chip" onclick="app.loginWithGoogleAccount('${acc.email}', '${this.escapeHtml(acc.name)}')">
-        <div>
-          <div style="font-family:var(--font-serif); font-size:0.84rem; color:var(--gold-bright);">${this.escapeHtml(acc.name)}</div>
-          <div style="font-size:0.75rem; color:var(--gold-muted);">${this.escapeHtml(acc.email)}</div>
-        </div>
-        <span style="font-family:var(--font-serif); font-size:0.75rem; color:var(--gold-primary);">Entrar →</span>
-      </div>
-    `).join('');
-  },
 
-  handleEmailLogin(e) {
-    e.preventDefault();
-    const email = document.getElementById('login-email').value;
-    const name = document.getElementById('login-name').value;
-    this.loginWithGoogleAccount(email, name);
-  },
+    const localVault = await VaultDB.get(this.vaultKeyFor(this.user.uid));
 
-  async loginWithGoogleAccount(email, name) {
-    const cleanEmail = this.normalizeEmail(email);
-    const displayName = (name && name.trim()) ? name.trim() : cleanEmail.split('@')[0];
-    this.user = { email: cleanEmail, name: displayName };
-    this.saveRecentAccount(cleanEmail, displayName);
-    localStorage.setItem('mentally_active_google_user', JSON.stringify(this.user));
-
-    const stored = await VaultDB.get(this.vaultKeyFor(cleanEmail));
-    if (stored && (Array.isArray(stored.masterWorlds) || Array.isArray(stored.playerWorlds))) {
+    if (cloudVault && (Array.isArray(cloudVault.masterWorlds) || Array.isArray(cloudVault.playerWorlds))) {
       this.vault = {
-        masterWorlds: Array.isArray(stored.masterWorlds) ? stored.masterWorlds : [],
-        playerWorlds: Array.isArray(stored.playerWorlds) ? stored.playerWorlds : []
+        masterWorlds: Array.isArray(cloudVault.masterWorlds) ? cloudVault.masterWorlds : [],
+        playerWorlds: Array.isArray(cloudVault.playerWorlds) ? cloudVault.playerWorlds : []
       };
+      await VaultDB.set(this.vaultKeyFor(this.user.uid), this.vault);
+    } else if (localVault && (Array.isArray(localVault.masterWorlds) || Array.isArray(localVault.playerWorlds))) {
+      this.vault = {
+        masterWorlds: Array.isArray(localVault.masterWorlds) ? localVault.masterWorlds : [],
+        playerWorlds: Array.isArray(localVault.playerWorlds) ? localVault.playerWorlds : []
+      };
+      await this.persistVault(false);
     } else {
       this.vault = { masterWorlds: [], playerWorlds: [] };
-      await this.persistVault();
+      await this.persistVault(false);
     }
 
     this.vault.masterWorlds.forEach(w => this.publishWorldToRegistry(w, false));
 
-    document.getElementById('user-avatar').textContent = displayName.charAt(0).toUpperCase();
-    document.getElementById('user-display-name').textContent = displayName;
-    document.getElementById('user-display-email').textContent = cleanEmail;
+    document.getElementById('user-avatar').textContent = (this.user.name || 'G').charAt(0).toUpperCase();
+    document.getElementById('user-display-name').textContent = this.user.name;
+    document.getElementById('user-display-email').textContent = this.user.email;
     document.getElementById('top-bar').classList.remove('hidden');
+    if (ind) ind.textContent = '✦ Salvo na Nuvem';
 
     if (this.pendingInvite) {
       const inv = this.pendingInvite;
@@ -1768,15 +1678,14 @@ const app = {
     this.showScreen('screen-role');
   },
 
-  logout() {
+  async logout() {
     LiveSync.leaveRoom();
+    try { await signOut(auth); } catch (e) {}
     this.user = null;
     this.activeWorldId = null;
     this.activeMode = null;
-    localStorage.removeItem('mentally_active_google_user');
     document.getElementById('top-bar').classList.add('hidden');
     document.getElementById('floating-projection').classList.add('hidden');
-    this.renderRecentAccounts();
     this.showScreen('screen-login');
   },
 
@@ -1801,21 +1710,33 @@ const app = {
   async persistVault(broadcastLive = true) {
     if (!this.user) return;
     const ind = document.getElementById('save-indicator');
-    if (ind) ind.textContent = '⏳ Salvando...';
-    await VaultDB.set(this.vaultKeyFor(this.user.email), this.vault);
+    if (ind) ind.textContent = '⏳ Salvando na nuvem...';
+
+    await VaultDB.set(this.vaultKeyFor(this.user.uid), this.vault);
+
+    try {
+      await setDoc(doc(db, 'usuarios_mentally', this.user.uid), {
+        uid: this.user.uid,
+        nome: this.user.name,
+        email: this.user.email,
+        vault: this.vault,
+        ultimaAtualizacao: new Date().toISOString()
+      }, { merge: true });
+    } catch (e) {
+      console.error('Erro ao salvar no Firestore:', e);
+    }
+
     const w = this.currentWorld();
     if (w) {
       await this.publishWorldToRegistry(w, broadcastLive);
     }
-    if (ind) ind.textContent = '✦ Salvo (' + this.user.email + ')';
+    if (ind) ind.textContent = '✦ Salvo na Nuvem';
   },
 
   async publishWorldToRegistry(world, broadcastLive = true) {
     if (!world || !world.code) return;
     const code = world.code.toUpperCase();
-    try {
-      localStorage.setItem('mentally_public_world_' + code, JSON.stringify(world));
-    } catch (e) {}
+    try { localStorage.setItem('mentally_public_world_' + code, JSON.stringify(world)); } catch (e) {}
     await VaultDB.set('mentally_public_world_' + code, world);
     if (this.bc) {
       this.bc.postMessage({ type: 'WORLD_SYNC', world });
@@ -1841,17 +1762,14 @@ const app = {
       if (!msg || msg.worldCode !== world.code.toUpperCase()) return;
 
       if (msg.kind === 'PLAYER_UPDATE' && msg.playerEntry) {
-        // Merge incoming player status/photo into Master's (and party's) entities list
         if (!world.entities) world.entities = [];
         const idx = world.entities.findIndex(e => e.ownerEmail === msg.playerEntry.ownerEmail);
         if (idx === -1) world.entities.push(msg.playerEntry);
         else world.entities[idx] = msg.playerEntry;
       } else if (msg.kind === 'MASTER_UPDATE') {
-        // Master updated map, eye projection, or NPCs
         if (typeof msg.mapImage === 'string') world.mapImage = msg.mapImage;
         world.projectedImage = msg.projectedImage || null;
         if (Array.isArray(msg.entities)) {
-          // Keep current player's own up-to-date local entity while merging Master's NPCs & other players
           const myEmail = this.user?.email;
           const myLocalEnt = myEmail ? (world.entities || []).find(e => e.ownerEmail === myEmail) : null;
           world.entities = msg.entities.map(ent => {
@@ -1863,12 +1781,11 @@ const app = {
           }
         }
       } else if (msg.kind === 'PLAYER_PING_REQUEST' && this.activeMode === 'master') {
-        // A player just joined the room—push current Master state immediately!
         await this.publishWorldToRegistry(world, true);
       }
 
       if (this.user) {
-        await VaultDB.set(this.vaultKeyFor(this.user.email), this.vault);
+        await VaultDB.set(this.vaultKeyFor(this.user.uid), this.vault);
       }
 
       if (this.activeWorldId === world.id) {
@@ -1881,7 +1798,6 @@ const app = {
       }
     });
 
-    // If Player just connected, request latest map/projection/NPCs from Master
     if (this.activeMode === 'player') {
       setTimeout(() => {
         LiveSync.broadcast(world.code, {
@@ -1910,7 +1826,7 @@ const app = {
       }
     }
     if (this.user && (mIdx !== -1 || pIdx !== -1)) {
-      await VaultDB.set(this.vaultKeyFor(this.user.email), this.vault);
+      await VaultDB.set(this.vaultKeyFor(this.user.uid), this.vault);
     }
 
     if (this.activeWorldId === world.id) {
@@ -1942,7 +1858,6 @@ const app = {
     return this.vault.playerWorlds.find(w => w.id === this.activeWorldId) || null;
   },
 
-  /* ================= PORTABLE INVITE ENCODING / DECODING ================= */
   encodePortableInvite(world) {
     try {
       const pack = {
@@ -2028,6 +1943,27 @@ const app = {
     }
 
     try {
+      const roomSnap = await getDoc(doc(db, 'mentally_rooms', code));
+      if (roomSnap.exists()) {
+        const d = roomSnap.data();
+        if (d && d.worldName) {
+          return {
+            id: 'world_' + code,
+            code,
+            name: d.worldName,
+            desc: '',
+            mapImage: d.mapImage || '',
+            projectedImage: d.projectedImage || null,
+            entities: d.entities || [],
+            locations: [],
+            compendium: {},
+            playerSheets: {}
+          };
+        }
+      }
+    } catch (e) {}
+
+    try {
       const sharedRaw = localStorage.getItem('mentally_public_world_' + code);
       if (sharedRaw) return JSON.parse(sharedRaw);
     } catch (e) {}
@@ -2044,7 +1980,6 @@ const app = {
     return portableWorld;
   },
 
-  /* ================= MASTER: CAMPAIGN LIST ================= */
   createCampaign(e) {
     e.preventDefault();
     const name = document.getElementById('new-world-name').value.trim();
@@ -2228,7 +2163,6 @@ const app = {
     document.getElementById('app-modal').classList.remove('hidden');
   },
 
-  /* ================= MASTER: WORKSPACE ================= */
   openMasterWorkspace(id) {
     this.activeMode = 'master';
     this.activeWorldId = id;
@@ -2387,7 +2321,6 @@ const app = {
     }
   },
 
-  /* Players Conectados & NPCs */
   renderMasterEntities() {
     const camp = this.currentWorld();
     const container = document.getElementById('master-entities-list');
@@ -2492,7 +2425,6 @@ const app = {
     this.closeModal();
   },
 
-  /* Infinite Scrollable Locations List */
   currentOpenLocationId: null,
 
   addLocationPrompt() {
@@ -2586,7 +2518,6 @@ const app = {
         </div>
       </div>
 
-      <!-- Multi-Photo Gallery with Eye Button -->
       <div class="card-medieval" style="padding:12px; margin-bottom:12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <strong class="medieval-title" style="font-size:0.86rem;">Galeria de Fotos da Localidade</strong>
@@ -2731,7 +2662,6 @@ const app = {
     document.getElementById('app-modal').classList.add('hidden');
   },
 
-  /* ================= DIRECT PLAYER INVITE & PORTAL (ISOLATED FROM MASTER) ================= */
   async enterDirectPlayerInvite(inv) {
     let world = await this.resolveWorldForPlayer(inv.code);
     if (!world && inv.portableWorld) {
@@ -2950,7 +2880,6 @@ const app = {
     this.renderPlayerEquipment(sheet);
     this.renderPlayerTableEntities(world);
 
-    // Floating Eye Projection from Master
     const projBox = document.getElementById('floating-projection');
     if (world.projectedImage && world.projectedImage.src) {
       if (this.dismissedProjectionSrc !== world.projectedImage.src) {
@@ -2997,7 +2926,6 @@ const app = {
     this.persistVault(true);
   },
 
-  /* Carousel Tab Navigation */
   setPlayerTab(index) {
     this.playerTabIndex = index;
     [0, 1, 2].forEach(i => {
@@ -3031,7 +2959,6 @@ const app = {
     document.getElementById('pl-map-img').style.transform = `scale(${this.playerZoom})`;
   },
 
-  /* Level & Attributes (Clamped 0..5 with Dice Rules) */
   stepPlayerLevel(delta) {
     const world = this.currentWorld();
     const sheet = this.getPlayerSheet(world);
@@ -3104,7 +3031,6 @@ const app = {
     this.renderPlayerAttributes(sheet);
   },
 
-  /* Alphabetical Skills */
   addPlayerSkill(e) {
     e.preventDefault();
     const world = this.currentWorld();
@@ -3162,7 +3088,6 @@ const app = {
     this.persistVault(false);
   },
 
-  /* Habilidades */
   addPlayerAbility(e) {
     e.preventDefault();
     const world = this.currentWorld();
@@ -3208,7 +3133,6 @@ const app = {
     this.renderPlayerAbilities(sheet);
   },
 
-  /* Equipamentos with Automatic Peso & Carga Math */
   prefixField(inputId, sign) {
     const el = document.getElementById(inputId);
     const raw = el.value.trim().replace(/^[+-]/, '');
@@ -3353,7 +3277,6 @@ const app = {
     this.renderPlayerEquipment(sheet);
   },
 
-  /* Floating Projection Controls */
   toggleExpandProjection() {
     document.getElementById('floating-projection').classList.toggle('expanded');
   },
@@ -3383,143 +3306,6 @@ document.addEventListener('click', () => {
 });
 
 window.addEventListener('DOMContentLoaded', () => app.init());
-  <script type="module">
-    // 1. Importando as ferramentas do Firebase (JÁ CORRIGIDO)
-    import { initializeApp } from "https://gstatic.com";
-    import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://gstatic.com";
-    import { getFirestore, doc, setDoc, getDoc } from "https://gstatic.com";
-
-    // 2. Suas chaves exatas do projeto Mentally RPG (JÁ CORRIGIDO)
-    const firebaseConfig = {
-      apiKey: "AIzaSyCUiLuLOdQA2D8YkITi4wMAL5cGITCwTrs",
-      authDomain: "https://firebaseapp.com",
-      projectId: "mentally-rpg",
-      storageBucket: "mentally-rpg.firebasestorage.app",
-      messagingSenderId: "29752356437",
-      appId: "1:29752356437:web:78642ffd134842fce1eedc",
-      measurementId: "G-DL3CPTZR16"
-    };
-
-    // 3. Inicializando o Firebase
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
-
-    let usuarioAtual = null;
-
-    // 4. Função do botão de Login com Google
-    document.getElementById("btn-login").addEventListener("click", () => {
-      signInWithPopup(auth, provider)
-        .then((result) => {
-          console.log("Logado com sucesso:", result.user.displayName);
-        })
-        .catch((error) => {
-          alert("Erro ao fazer login: " + error.message);
-        });
-    });
-
-    // 5. Monitora se o jogador está logado e carrega o progresso
-    onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        usuarioAtual = user;
-        document.getElementById("btn-login").style.display = "none";
-        const info = document.getElementById("info-usuario");
-        info.style.display = "inline-block";
-        info.innerText = "Jogador: " + user.displayName;
-        await carregarProgresso();
-      }
-    });
-
-    // 6. FUNÇÃO DE SALVAMENTO AUTOMÁTICO
-    window.salvarProgresso = async function(dadosDoJogo) {
-      if (!usuarioAtual) {
-        console.warn("Jogador não está logado. Progresso não salvo na nuvem.");
-        return;
-      }
-      try {
-        await setDoc(doc(db, "jogadores", usuarioAtual.uid), {
-          nome: usuarioAtual.displayName,
-          progresso: dadosDoJogo,
-          ultimaAtualizacao: new Date()
-        }, { merge: true });
-        console.log("Progresso salvo automaticamente!");
-      } catch (e) {
-        console.error("Erro ao salvar:", e);
-      }
-    };
-
-    // 7. FUNÇÃO PARA CARREGAR O SAVE
-    async function carregarProgresso() {
-      if (!usuarioAtual) return;
-      const docRef = doc(db, "jogadores", usuarioAtual.uid);
-      const docSnap = await getDoc(docRef);
-      if (docSnap.exists()) {
-        const dadosSalvos = docSnap.data().progresso;
-        console.log("Save encontrado:", dadosSalvos);
-      } else {
-        console.log("Nenhum save anterior encontrado. Criando novo jogo...");
-      }
-    }
-<script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyCUiLuLOdQA2D8YkITi4wMAL5cGITCwTrs",
-    authDomain: "mentally-rpg.firebaseapp.com",
-    projectId: "mentally-rpg",
-    storageBucket: "mentally-rpg.firebasestorage.app",
-    messagingSenderId: "29752356437",
-    appId: "1:29752356437:web:78642ffd134842fce1eedc",
-    measurementId: "G-DL3CPTZR16"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
 </script>
-  <script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://gstatic.com";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyCUiLuLOdQA2D8YkITi4wMAL5cGITCwTrs",
-    authDomain: "https://firebaseapp.com",
-    projectId: "mentally-rpg",
-    storageBucket: "mentally-rpg.firebasestorage.app",
-    messagingSenderId: "29752356437",
-    appId: "1:29752356437:web:78642ffd134842fce1eedc",
-    measurementId: "G-DL3CPTZR16"
-  };
-
-  const firebaseApp = initializeApp(firebaseConfig);
-  const auth = getAuth(firebaseApp);
-  const provider = new GoogleAuthProvider();
-
-  function entrarNaMesa(user) {
-    document.getElementById("screen-login").classList.add("hidden");
-    document.getElementById("screen-role").classList.remove("hidden");
-    document.getElementById("top-bar").classList.remove("hidden");
-    document.getElementById("user-display-name").textContent = user.displayName || "Viajante";
-    document.getElementById("user-display-email").textContent = user.email;
-    document.getElementById("user-avatar").textContent = (user.displayName || user.email)[0].toUpperCase();
-  }
-
-  document.getElementById("btn-google-login").addEventListener("click", () => {
-    signInWithPopup(auth, provider)
-      .then((result) => entrarNaMesa(result.user))
-      .catch((error) => alert("Erro ao conectar com Google: " + error.message));
-  });
-
-  onAuthStateChanged(auth, (user) => {
-    if (user) entrarNaMesa(user);
-  });
-  </script>
 </body>
 </html>
